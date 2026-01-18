@@ -1,0 +1,23 @@
+{
+  "rewrites": [
+    {
+      "source": "/r/:slug",
+      "destination": "/r/:slug.json"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/r/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}

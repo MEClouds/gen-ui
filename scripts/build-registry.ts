@@ -63,8 +63,9 @@ async function buildRegistry() {
       const shortName = item.name.replace('generic-', '');
       
       const writePublic = (name: string, data: any) => {
-        fs.writeFileSync(path.join(OUTPUT_DIR, `${name}.json`), JSON.stringify(data, null, 2));
-        fs.writeFileSync(path.join(R_DIR, `${name}.json`), JSON.stringify(data, null, 2));
+        const namedData = { ...data, name };
+        fs.writeFileSync(path.join(OUTPUT_DIR, `${name}.json`), JSON.stringify(namedData, null, 2));
+        fs.writeFileSync(path.join(R_DIR, `${name}.json`), JSON.stringify(namedData, null, 2));
       };
 
       writePublic(item.name, enrichedItem);

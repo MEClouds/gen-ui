@@ -1,5 +1,5 @@
 {
-  "name": "generic-grid",
+  "name": "grid",
   "type": "registry:ui",
   "dependencies": [
     "@radix-ui/react-slot"

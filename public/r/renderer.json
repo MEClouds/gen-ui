@@ -1,5 +1,5 @@
 {
-  "name": "generic-renderer",
+  "name": "renderer",
   "type": "registry:ui",
   "dependencies": [
     "lucide-react"

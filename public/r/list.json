@@ -1,5 +1,5 @@
 {
-  "name": "generic-list",
+  "name": "list",
   "type": "registry:ui",
   "dependencies": [
     "lucide-react"

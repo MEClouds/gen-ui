@@ -1,5 +1,5 @@
 {
-  "name": "generic-form",
+  "name": "form",
   "type": "registry:ui",
   "dependencies": [
     "react-hook-form",

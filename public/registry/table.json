@@ -1,5 +1,5 @@
 {
-  "name": "generic-table",
+  "name": "table",
   "type": "registry:ui",
   "dependencies": [
     "lucide-react"
