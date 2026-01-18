@@ -1,0 +1,23 @@
+{
+  "name": "core",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": [
+    {
+      "path": "packages/systems/core/hooks.ts",
+      "type": "registry:ui",
+      "target": "components/systems/core/hooks.ts"
+    },
+    {
+      "path": "packages/systems/core/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/core/types.ts"
+    },
+    {
+      "path": "packages/systems/core/context.ts",
+      "type": "registry:ui",
+      "target": "components/systems/core/context.ts"
+    }
+  ]
+}

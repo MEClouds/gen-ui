@@ -1,0 +1,28 @@
+{
+  "name": "generic-form",
+  "type": "registry:ui",
+  "dependencies": [
+    "react-hook-form",
+    "@hookform/resolvers",
+    "zod",
+    "lucide-react"
+  ],
+  "registryDependencies": ["utils", "button", "input", "label", "textarea", "select", "switch", "checkbox"],
+  "files": [
+    {
+      "path": "packages/systems/generic-form/generic-form.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/generic-form/generic-form.tsx"
+    },
+    {
+      "path": "packages/systems/generic-form/field-registry.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/generic-form/field-registry.tsx"
+    },
+    {
+      "path": "packages/systems/generic-form/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/generic-form/types.ts"
+    }
+  ]
+}

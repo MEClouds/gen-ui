@@ -1,0 +1,6 @@
+export { Hero } from './hero'
+export { SystemsGrid } from './systems-grid'
+export { Philosophy } from './philosophy'
+export { CodeExamples } from './code-examples'
+export { Installation } from './installation'
+export { Footer } from './footer'

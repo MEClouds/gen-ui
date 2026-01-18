@@ -1,0 +1,18 @@
+{
+  "name": "state-boundary",
+  "type": "registry:ui",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["utils", "button", "skeleton"],
+  "files": [
+    {
+      "path": "packages/systems/state/state-boundary.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/state/state-boundary.tsx"
+    },
+    {
+      "path": "packages/systems/state/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/state/types.ts"
+    }
+  ]
+}
