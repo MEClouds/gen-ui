@@ -188,7 +188,7 @@ function ListItem<T extends Identifiable>({
             )}
         >
             {/* Selection checkbox */}
-            {selectable && (
+            {!!selectable && (
                 <Checkbox
                     checked={isSelected}
                     onCheckedChange={() => onToggle()}
@@ -198,7 +198,7 @@ function ListItem<T extends Identifiable>({
             )}
 
             {/* Avatar */}
-            {avatarField && avatarValue && (
+            {avatarField && !!avatarValue && (
                 <div className="shrink-0">
                     {renderFieldValue(avatarValue, { ...avatarField, type: 'avatar' }, itemData)}
                 </div>
@@ -207,14 +207,14 @@ function ListItem<T extends Identifiable>({
             {/* Content */}
             <div className="flex-1 min-w-0">
                 {/* Primary */}
-                {primaryField && primaryValue && (
+                {primaryField && !!primaryValue && (
                     <div className="font-medium truncate">
                         {renderFieldValue(primaryValue, primaryField, itemData)}
                     </div>
                 )}
 
                 {/* Secondary */}
-                {secondaryField && secondaryValue && (
+                {secondaryField && !!secondaryValue && (
                     <div className="text-sm text-muted-foreground truncate">
                         {renderFieldValue(secondaryValue, secondaryField, itemData)}
                     </div>
@@ -240,7 +240,7 @@ function ListItem<T extends Identifiable>({
             </div>
 
             {/* Trailing */}
-            {trailingField && trailingValue && (
+            {trailingField && !!trailingValue && (
                 <div className="shrink-0 text-sm text-muted-foreground">
                     {renderFieldValue(trailingValue, trailingField, itemData)}
                 </div>

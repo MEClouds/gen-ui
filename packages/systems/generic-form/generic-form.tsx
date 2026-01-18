@@ -268,7 +268,7 @@ export function GenericForm<T extends FormSchema>({
     // Initialize form
     const form = useForm<FormValues<T>>({
         resolver: zodResolver(schema),
-        defaultValues: defaultValues as FormValues<T>,
+        defaultValues: defaultValues as any,
         values,
         mode: validationMode,
         reValidateMode: revalidateMode,
@@ -345,7 +345,7 @@ export function GenericForm<T extends FormSchema>({
             return (
                 <Controller
                     key={name}
-                    name={name as keyof FormValues<T>}
+                    name={name as any}
                     control={control}
                     render={({ field }) => (
                         <FormFieldWrapper
@@ -362,7 +362,7 @@ export function GenericForm<T extends FormSchema>({
                                 onChange: field.onChange,
                                 onBlur: field.onBlur,
                                 disabled: fieldDisabled,
-                                readOnly: fieldReadOnly,
+                                readOnly: !!fieldReadOnly,
                             })}
                         </FormFieldWrapper>
                     )}
@@ -375,7 +375,7 @@ export function GenericForm<T extends FormSchema>({
             return (
                 <Controller
                     key={name}
-                    name={name as keyof FormValues<T>}
+                    name={name as any}
                     control={control}
                     render={({ field }) => (
                         <FormFieldWrapper
@@ -409,7 +409,7 @@ export function GenericForm<T extends FormSchema>({
         return (
             <Controller
                 key={name}
-                name={name as keyof FormValues<T>}
+                name={name as any}
                 control={control}
                 render={({ field }) => (
                     <FormFieldWrapper

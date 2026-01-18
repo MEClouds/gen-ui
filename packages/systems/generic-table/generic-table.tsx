@@ -2,6 +2,7 @@
  * GenUI GenericTable
  * 
  * Headless data table with sorting, filtering, pagination, and selection.
+ * Updated: 2026-01-18 for Next.js 16 cache bust.
  */
 
 import * as React from 'react'
@@ -104,8 +105,8 @@ function TableHeaderCell<T>({
     currentSort,
     onSort,
 }: TableHeaderCellProps<T>) {
-    const isSorted = currentSort?.column === column.id
-    const sortDirection = isSorted ? currentSort.direction : null
+    const isSorted = !!(currentSort && currentSort.column === column.id)
+    const sortDirection = isSorted ? currentSort?.direction : null
 
     const headerContent = typeof column.header === 'function'
         ? column.header()
@@ -394,8 +395,15 @@ export function GenericTable<T extends Identifiable>({
     const expanded = controlledExpanded ?? internalExpanded
     const pagination = controlledPagination ?? internalPagination
 
-    // Visible columns
-    const visibleColumns = columns.filter((col) => !col.hidden)
+    // Visible columns with IDs
+    const visibleColumns = React.useMemo(() => 
+        columns
+            .filter((col) => !col.hidden)
+            .map((col) => ({
+                ...col,
+                id: col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : Math.random().toString(36).substr(2, 9))
+            })),
+    [columns])
 
     // Handle sort
     const handleSort = (columnId: string) => {
@@ -530,8 +538,7 @@ export function GenericTable<T extends Identifiable>({
                                 <TableHead className="w-[40px]">
                                     {selectable === 'multiple' && (
                                         <Checkbox
-                                            checked={allSelected}
-                                            indeterminate={someSelected && !allSelected}
+                                            checked={allSelected ? true : someSelected ? 'indeterminate' : false}
                                             onCheckedChange={handleSelectAll}
                                             aria-label="Select all"
                                         />

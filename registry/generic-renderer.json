@@ -2,7 +2,8 @@
   "name": "generic-renderer",
   "type": "registry:ui",
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["utils", "badge", "avatar", "progress"],
+  "registryDependencies": [
+    "core","utils", "badge", "avatar", "progress"],
   "files": [
     {
       "path": "packages/systems/generic-renderer/generic-renderer.tsx",

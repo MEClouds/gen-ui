@@ -1,3 +1,4 @@
+'use client'
 import { motion } from 'motion/react'
 import { Github, Twitter, BookOpen } from 'lucide-react'
 

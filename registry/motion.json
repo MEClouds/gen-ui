@@ -2,7 +2,8 @@
   "name": "motion",
   "type": "registry:ui",
   "dependencies": [],
-  "registryDependencies": ["utils"],
+  "registryDependencies": [
+    "core","utils"],
   "files": [
     {
       "path": "packages/systems/motion/motion-system.tsx",

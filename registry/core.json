@@ -15,9 +15,9 @@
       "target": "components/systems/core/types.ts"
     },
     {
-      "path": "packages/systems/core/context.ts",
+      "path": "packages/systems/core/context.tsx",
       "type": "registry:ui",
-      "target": "components/systems/core/context.ts"
+      "target": "components/systems/core/context.tsx"
     }
   ]
 }

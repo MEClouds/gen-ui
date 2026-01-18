@@ -2,7 +2,8 @@
   "name": "generic-table",
   "type": "registry:ui",
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["utils", "table", "button", "checkbox", "skeleton", "select", "dropdown-menu"],
+  "registryDependencies": [
+    "core","utils", "table", "button", "checkbox", "skeleton", "select", "dropdown-menu"],
   "files": [
     {
       "path": "packages/systems/generic-table/generic-table.tsx",

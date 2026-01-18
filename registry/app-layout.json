@@ -2,7 +2,8 @@
   "name": "app-layout",
   "type": "registry:ui",
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["utils", "button", "sheet", "scroll-area"],
+  "registryDependencies": [
+    "core","utils", "button", "sheet", "scroll-area"],
   "files": [
     {
       "path": "packages/systems/app-layout/app-layout.tsx",

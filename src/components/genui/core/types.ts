@@ -382,5 +382,5 @@ export type PolymorphicProps<E extends React.ElementType, P = object> = P &
  * Forward ref component type
  */
 export type ForwardRefComponent<E extends React.ElementType, P = object> = React.ForwardRefExoticComponent<
-    PolymorphicProps<E, P> & React.RefAttributes<React.ElementRef<E>>
+    PolymorphicProps<E, P> & React.RefAttributes<any>
 >

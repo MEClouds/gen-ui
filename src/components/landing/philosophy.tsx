@@ -1,3 +1,4 @@
+'use client'
 import { motion } from 'motion/react'
 import { Check, X } from 'lucide-react'
 

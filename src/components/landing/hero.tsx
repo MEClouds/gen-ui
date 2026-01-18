@@ -1,3 +1,5 @@
+"use client"
+import Link from 'next/link'
 import { motion } from 'motion/react'
 import { ArrowRight, Layers, Zap, Shield } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -102,14 +104,16 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20"
         >
-          <Button
-            size="lg"
-            className="group bg-white text-black hover:bg-white/90 px-8 h-12 text-base font-semibold"
-            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
-          >
-            Get Started
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Button>
+          <Link href="/demo">
+            <Button
+              size="lg"
+              className="group bg-white text-black hover:bg-white/90 px-8 h-12 text-base font-semibold"
+              style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+            >
+              Get Started
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
           <Button
             size="lg"
             variant="outline"

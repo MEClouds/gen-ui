@@ -2,7 +2,8 @@
   "name": "generic-grid",
   "type": "registry:ui",
   "dependencies": ["@radix-ui/react-slot"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": [
+    "core","utils"],
   "files": [
     {
       "path": "packages/systems/generic-grid/generic-grid.tsx",

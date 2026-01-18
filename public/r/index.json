@@ -1,0 +1,139 @@
+[
+  {
+    "name": "action-system",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "dropdown-menu",
+      "tooltip",
+      "alert-dialog"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "app-layout",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "sheet",
+      "scroll-area"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "core",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-form",
+    "dependencies": [
+      "react-hook-form",
+      "@hookform/resolvers",
+      "zod",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "input",
+      "label",
+      "textarea",
+      "select",
+      "switch",
+      "checkbox"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-grid",
+    "dependencies": [
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-list",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "skeleton",
+      "badge",
+      "avatar"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-renderer",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "badge",
+      "avatar",
+      "progress"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-table",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "table",
+      "button",
+      "checkbox",
+      "skeleton",
+      "select",
+      "dropdown-menu"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "motion",
+    "dependencies": [],
+    "registryDependencies": [
+      "core",
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "state-boundary",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "skeleton"
+    ],
+    "type": "registry:ui"
+  }
+]

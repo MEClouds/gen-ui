@@ -2,7 +2,8 @@
   "name": "action-system",
   "type": "registry:ui",
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["utils", "button", "dropdown-menu", "tooltip", "alert-dialog"],
+  "registryDependencies": [
+    "core","utils", "button", "dropdown-menu", "tooltip", "alert-dialog"],
   "files": [
     {
       "path": "packages/systems/action/action-system.tsx",

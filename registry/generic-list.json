@@ -2,7 +2,8 @@
   "name": "generic-list",
   "type": "registry:ui",
   "dependencies": ["lucide-react"],
-  "registryDependencies": ["utils", "button", "skeleton", "badge", "avatar"],
+  "registryDependencies": [
+    "core","utils", "button", "skeleton", "badge", "avatar"],
   "files": [
     {
       "path": "packages/systems/generic-list/generic-list.tsx",

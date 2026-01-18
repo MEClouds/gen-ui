@@ -281,7 +281,7 @@ export function SelectionProvider<T extends string | number = string>({
     )
 
     return (
-        <SelectionContext.Provider value={value as SelectionContextValue}>
+        <SelectionContext.Provider value={value as any}>
             {children}
         </SelectionContext.Provider>
     )
@@ -347,7 +347,7 @@ export function FocusProvider({
             focusNext: () => {
                 const ids = orderedIds.current
                 if (ids.length === 0) return
-
+                
                 const currentIndex = focusedId ? ids.indexOf(focusedId) : -1
                 let nextIndex = currentIndex + 1
 

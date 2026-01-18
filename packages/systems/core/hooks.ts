@@ -256,8 +256,8 @@ export function useAsyncState<T, E = Error>(
 ): AsyncResult<T, E> {
     return React.useMemo(() => {
         const isLoading = state.isLoading ?? state.isPending ?? state.isFetching ?? state.status === 'pending'
-        const isError = state.isError ?? state.status === 'error' ?? !!state.error
-        const isSuccess = state.isSuccess ?? state.status === 'success' ?? (!isLoading && !isError && state.data !== undefined)
+        const isError = state.isError || state.status === 'error' || !!state.error
+        const isSuccess = state.isSuccess || state.status === 'success' || (!isLoading && !isError && state.data !== undefined)
         const isEmpty = isSuccess && (state.data === null || state.data === undefined || (Array.isArray(state.data) && state.data.length === 0))
 
         let asyncState: AsyncState = 'idle'
@@ -572,7 +572,7 @@ export function useDebouncedCallback<T extends (...args: Parameters<T>) => Retur
     callback: T,
     delay: number
 ): T {
-    const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>()
+    const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
 
     return React.useCallback(
         ((...args: Parameters<T>) => {
@@ -660,7 +660,7 @@ export function useClickOutside<T extends HTMLElement>(
  * Hook to get previous value
  */
 export function usePrevious<T>(value: T): T | undefined {
-    const ref = React.useRef<T>()
+    const ref = React.useRef<T>(undefined)
 
     React.useEffect(() => {
         ref.current = value

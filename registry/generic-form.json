@@ -7,7 +7,8 @@
     "zod",
     "lucide-react"
   ],
-  "registryDependencies": ["utils", "button", "input", "label", "textarea", "select", "switch", "checkbox"],
+  "registryDependencies": [
+    "core","utils", "button", "input", "label", "textarea", "select", "switch", "checkbox"],
   "files": [
     {
       "path": "packages/systems/generic-form/generic-form.tsx",
