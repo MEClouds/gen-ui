@@ -51,17 +51,26 @@ async function buildRegistry() {
         files: enrichedFiles
       };
 
+      const shortName = item.name.replace('generic-', '');
+
       // Add to index
-      index.push({
+      const indexEntry = {
         name: item.name,
         dependencies: item.dependencies,
         registryDependencies: item.registryDependencies,
         type: item.type,
-      });
+      };
+      
+      index.push(indexEntry);
+      
+      if (shortName !== item.name) {
+        index.push({
+          ...indexEntry,
+          name: shortName
+        });
+      }
 
       // Write enriched JSON to public/registry and public/r
-      const shortName = item.name.replace('generic-', '');
-      
       const writePublic = (name: string, data: any) => {
         const namedData = { ...data, name };
         fs.writeFileSync(path.join(OUTPUT_DIR, `${name}.json`), JSON.stringify(namedData, null, 2));

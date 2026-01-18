@@ -58,6 +58,27 @@
     "type": "registry:ui"
   },
   {
+    "name": "form",
+    "dependencies": [
+      "react-hook-form",
+      "@hookform/resolvers",
+      "zod",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "input",
+      "label",
+      "textarea",
+      "select",
+      "switch",
+      "checkbox"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "generic-grid",
     "dependencies": [
       "@radix-ui/react-slot"
@@ -69,7 +90,33 @@
     "type": "registry:ui"
   },
   {
+    "name": "grid",
+    "dependencies": [
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "generic-list",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "button",
+      "skeleton",
+      "badge",
+      "avatar"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "list",
     "dependencies": [
       "lucide-react"
     ],
@@ -98,7 +145,38 @@
     "type": "registry:ui"
   },
   {
+    "name": "renderer",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "badge",
+      "avatar",
+      "progress"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "generic-table",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "core",
+      "utils",
+      "table",
+      "button",
+      "checkbox",
+      "skeleton",
+      "select",
+      "dropdown-menu"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "table",
     "dependencies": [
       "lucide-react"
     ],
