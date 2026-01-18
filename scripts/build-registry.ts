@@ -19,26 +19,48 @@ async function buildRegistry() {
   console.log('🏗️  Building GenUI Registry...');
 
   const registryFiles = fs.readdirSync(REGISTRY_DIR).filter(file => file.endsWith('.json'));
+  const rawItems = registryFiles.map(file => {
+    return JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, file), 'utf-8'));
+  });
+
+  const coreItem = rawItems.find(item => item.name === 'core');
   const index: any[] = [];
 
-  for (const file of registryFiles) {
-    const content = fs.readFileSync(path.join(REGISTRY_DIR, file), 'utf-8');
+  for (const item of rawItems) {
     try {
-      const item = JSON.parse(content);
       console.log(`Processing ${item.name}...`);
 
-      // Validate files exist
-      for (const fileDef of item.files) {
+      let finalFiles = [...item.files];
+      let finalRegDeps = item.registryDependencies ? [...item.registryDependencies] : [];
+      let finalDeps = item.dependencies ? [...item.dependencies] : [];
+
+      // If this item depends on 'core', we inline core's files to make it standalone
+      // This prevents shadcn from trying to fetch 'core' from its own registry
+      if (finalRegDeps.includes('core')) {
+        // Remove 'core' from registryDependencies
+        finalRegDeps = finalRegDeps.filter(dep => dep !== 'core');
+        
+        // Add core's files if they aren't already there
+        if (coreItem) {
+          for (const coreFile of coreItem.files) {
+            if (!finalFiles.find(f => f.target === coreFile.target)) {
+              finalFiles.push(coreFile);
+            }
+          }
+          // Add core's dependencies
+          if (coreItem.dependencies) {
+            finalDeps = Array.from(new Set([...finalDeps, ...coreItem.dependencies]));
+          }
+        }
+      }
+
+      // Map files and inject content
+      const enrichedFiles = finalFiles.map((fileDef: any) => {
         const sourcePath = path.join(process.cwd(), fileDef.path);
         if (!fs.existsSync(sourcePath)) {
           console.error(`❌ Error in ${item.name}: File not found at ${sourcePath}`);
           process.exit(1);
         }
-      }
-
-      // Map files and inject content
-      const enrichedFiles = item.files.map((fileDef: any) => {
-        const sourcePath = path.join(process.cwd(), fileDef.path);
         const content = fs.readFileSync(sourcePath, 'utf-8');
         return {
           ...fileDef,
@@ -48,7 +70,9 @@ async function buildRegistry() {
 
       const enrichedItem = {
         ...item,
-        files: enrichedFiles
+        files: enrichedFiles,
+        registryDependencies: finalRegDeps,
+        dependencies: finalDeps
       };
 
       const shortName = item.name.replace('generic-', '');
@@ -56,8 +80,8 @@ async function buildRegistry() {
       // Add to index
       const indexEntry = {
         name: item.name,
-        dependencies: item.dependencies,
-        registryDependencies: item.registryDependencies,
+        dependencies: finalDeps,
+        registryDependencies: finalRegDeps,
         type: item.type,
       };
       
@@ -84,7 +108,7 @@ async function buildRegistry() {
       }
 
     } catch (error) {
-      console.error(`❌ Error parsing ${file}:`, error);
+      console.error(`❌ Error parsing ${item.name}:`, error);
     }
   }
 
