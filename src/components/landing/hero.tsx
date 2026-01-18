@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import { ArrowRight, Layers, Zap, Shield } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-const codeSnippet = `import { GenericForm } from '@/genui/form'
+const codeSnippet = `import { GenericForm } from '@/components/systems/generic-form/generic-form'
 import { z } from 'zod'
 
 const schema = z.object({
@@ -15,10 +15,10 @@ const schema = z.object({
 <GenericForm
   schema={schema}
   onSubmit={handleSubmit}
-  fields={[
-    { name: 'email', type: 'email' },
-    { name: 'role', type: 'select' },
-  ]}
+  fields={{
+    email: { type: 'email', label: 'Email' },
+    role: { type: 'select', label: 'Role' },
+  }}
 />`
 
 export function Hero() {
@@ -82,18 +82,17 @@ export function Hero() {
             className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-6"
             style={{ fontFamily: 'Space Grotesk, sans-serif' }}
           >
-            <span className="block">The meta-layer</span>
+            <span className="block italic font-light opacity-50 mb-2 text-4xl">Introducing</span>
             <span className="block bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-              above components
+              GenUI Systems
             </span>
           </h1>
           <p
             className="max-w-2xl mx-auto text-lg md:text-xl text-white/50 leading-relaxed"
             style={{ fontFamily: 'Space Grotesk, sans-serif' }}
           >
-            Registry-first, headless UI infrastructure for React. Schema-driven
-            forms, intent-based layouts, and type-safe rendering — all without
-            runtime dependencies.
+            Ready-to-use React infrastructure for building complex dashboard apps. 
+            Smart forms, polymorphic tables, and intent-based layouts — all local to your codebase.
           </p>
         </motion.div>
 
@@ -110,19 +109,23 @@ export function Hero() {
               className="group bg-white text-black hover:bg-white/90 px-8 h-12 text-base font-semibold"
               style={{ fontFamily: 'Space Grotesk, sans-serif' }}
             >
-              Get Started
+              View Preview
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>
           <Button
             size="lg"
             variant="outline"
-            className="border-white/20 text-white hover:bg-white/10 px-8 h-12 text-base font-medium"
+            className="border-white/20 text-white hover:bg-white/10 px-8 h-12 text-sm font-medium"
             style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            onClick={() => {
+              navigator.clipboard.writeText('npx shadcn@latest add https://gen-ui-eta-two.vercel.app/r/form')
+            }}
           >
-            npx genui init
+            npx shadcn add ...
           </Button>
         </motion.div>
+
 
         {/* Feature pills */}
         <motion.div

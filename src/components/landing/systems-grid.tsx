@@ -10,6 +10,7 @@ import {
   Loader2,
   Sparkles,
   PanelLeft,
+  ArrowRight
 } from 'lucide-react'
 
 const systems = [
@@ -163,44 +164,50 @@ function SystemCard({ system }: SystemCardProps) {
     <div className="group relative h-full">
       {/* Hover glow */}
       <div
-        className={`absolute -inset-0.5 bg-gradient-to-r ${system.color} rounded-xl opacity-0 group-hover:opacity-20 blur transition-opacity duration-300`}
+        className={`absolute -inset-0.5 bg-gradient-to-r ${system.color} rounded-2xl opacity-0 group-hover:opacity-10 blur-xl transition-opacity duration-500`}
       />
 
-      <div className="relative h-full p-6 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors">
+      <div className="relative h-full p-8 rounded-2xl border border-white/5 bg-[#0d0d0f] hover:border-white/10 transition-all duration-300 flex flex-col">
         {/* Icon */}
         <div
-          className={`inline-flex p-3 rounded-lg bg-gradient-to-br ${system.color} mb-4`}
+          className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${system.color} mb-6 shadow-lg shadow-black/50 w-fit`}
         >
-          <Icon className="h-5 w-5 text-white" />
+          <Icon className="h-6 w-6 text-white" />
         </div>
 
         {/* Name */}
         <h3
-          className="text-lg font-semibold text-white mb-2"
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          className="text-xl font-bold text-white mb-3"
+          style={{ fontFamily: 'Space Grotesk, sans-serif' }}
         >
           {system.name}
         </h3>
 
         {/* Description */}
         <p
-          className="text-sm text-white/50 mb-4 leading-relaxed"
+          className="text-sm text-white/40 mb-8 leading-relaxed flex-1"
           style={{ fontFamily: 'Space Grotesk, sans-serif' }}
         >
           {system.description}
         </p>
 
         {/* Features */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pt-6 border-t border-white/5">
           {system.features.map((feature) => (
             <span
               key={feature}
-              className="px-2 py-1 text-xs text-white/40 bg-white/5 rounded border border-white/5"
+              className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/30 bg-white/[0.03] rounded border border-white/5"
               style={{ fontFamily: 'JetBrains Mono, monospace' }}
             >
               {feature}
             </span>
           ))}
+        </div>
+        
+        {/* Action hint */}
+        <div className="mt-8 flex items-center text-xs font-semibold text-white/0 group-hover:text-white/40 transition-colors duration-300">
+           <span>Learn more</span>
+           <ArrowRight className="ml-2 h-3 w-3" />
         </div>
       </div>
     </div>

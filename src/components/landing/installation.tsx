@@ -7,21 +7,21 @@ import { Button } from '@/components/ui/button'
 const steps = [
   {
     step: 1,
-    title: 'Initialize GenUI',
-    description: 'Set up the core configuration and types in your project.',
-    command: 'npx genui init',
+    title: 'Install a system',
+    description: 'Use the shadcn CLI to add GenUI systems directly to your project.',
+    command: 'npx shadcn@latest add https://gen-ui-eta-two.vercel.app/r/form',
   },
   {
     step: 2,
-    title: 'Add systems',
-    description: 'Install only the systems you need. Each is self-contained.',
-    command: 'npx genui add form table state',
+    title: 'Handle peer dependencies',
+    description: 'If you use React 19, enable legacy peer deps for compatibility with some primitives.',
+    command: 'npm config set legacy-peer-deps true',
   },
   {
     step: 3,
     title: 'Start building',
-    description: 'Import and use. Full TypeScript support out of the box.',
-    command: "import { GenericForm } from '@/genui/form'",
+    description: 'Import the system and start building complex logic with semi-atomic components.',
+    command: "import { GenericForm } from '@/components/systems/generic-form/generic-form'",
   },
 ]
 

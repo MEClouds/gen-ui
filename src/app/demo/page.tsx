@@ -12,7 +12,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { Plus, Search, Filter, MoreHorizontal, FileText, Settings, Users, ArrowUpRight, Zap, Mail, Phone, ExternalLink, Trash2, Check, Star } from 'lucide-react'
+import { Plus, Search, Filter, MoreHorizontal, FileText, Settings, Users, ArrowUpRight, Zap, Mail, Phone, ExternalLink, Trash2, Check, Star, Copy } from 'lucide-react'
+import Link from 'next/link'
 import { z } from 'zod'
 import { motion } from 'motion/react'
 import type { ColumnDef, CellContext } from '../../../packages/systems/generic-table/types'
@@ -482,6 +483,215 @@ function MotionDemo() {
     )
 }
 
+// --- Component Preview Wrapper ---
+
+interface ComponentPreviewProps {
+  children: React.ReactNode
+  code: string
+  title: string
+  description?: string
+}
+
+function ComponentPreview({ children, code, title, description }: ComponentPreviewProps) {
+  const [activeTab, setActiveTab] = React.useState<'preview' | 'code'>('preview')
+  const [copied, setCopied] = React.useState(false)
+
+  const copyCode = () => {
+    navigator.clipboard.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
+      
+      <Tabs value={activeTab} onValueChange={(v: any) => setActiveTab(v)} className="relative mr-auto w-full">
+        <div className="flex items-center justify-between pb-3">
+          <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
+            <TabsTrigger
+              value="preview"
+              className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
+            >
+              Preview
+            </TabsTrigger>
+            <TabsTrigger
+              value="code"
+              className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none"
+            >
+              Code
+            </TabsTrigger>
+          </TabsList>
+        </div>
+        <TabsContent value="preview" className="relative rounded-md border min-h-[400px] flex items-center justify-center p-10 bg-muted/10">
+          <div className="w-full">{children}</div>
+        </TabsContent>
+        <TabsContent value="code">
+           <div className="relative overflow-hidden rounded-md border bg-muted/50">
+             <Button
+                size="icon"
+                variant="ghost"
+                className="absolute right-4 top-4 z-10 size-8 text-muted-foreground hover:bg-muted"
+                onClick={copyCode}
+             >
+                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+             </Button>
+             <pre className="overflow-x-auto p-4 text-sm font-mono leading-relaxed bg-[#0d0d0f]">
+               <code className="text-emerald-400">{code}</code>
+             </pre>
+           </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  )
+}
+
+// --- Demo Code Snippets ---
+
+const tableCode = `import { GenericTable } from "@/components/systems/generic-table/generic-table"
+
+const columns = [
+  { id: "name", accessorKey: "name", header: "Name" },
+  { id: "email", accessorKey: "email", header: "Email" },
+  { id: "role", accessorKey: "role", header: "Role" },
+]
+
+export default function TableDemo() {
+  return (
+    <GenericTable 
+      data={users} 
+      columns={columns} 
+      className="border rounded-md"
+      selectable="multiple"
+    />
+  )
+}`
+
+const formCode = `import { GenericForm } from "@/components/systems/generic-form/generic-form"
+import { z } from "zod"
+
+const schema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  role: z.enum(["admin", "user"]),
+})
+
+export default function FormDemo() {
+  return (
+    <GenericForm
+      schema={schema}
+      fields={{
+        name: { type: "text", label: "Full Name" },
+        email: { type: "email", label: "Email Address" },
+        role: { 
+          type: "select", 
+          label: "Role", 
+          options: [{ label: "Admin", value: "admin" }, { label: "User", value: "user" }] 
+        }
+      }}
+      onSubmit={console.log}
+    />
+  )
+}`
+
+const layoutCode = `import { AppLayout, useLayout } from "@/components/systems/app-layout/app-layout"
+
+export default function Dashboard() {
+  return (
+    <AppLayout headerVariant="sticky">
+      <AppLayout.Header>Nav Title</AppLayout.Header>
+      <AppLayout.Sidebar>Menu items...</AppLayout.Sidebar>
+      <AppLayout.Main>Page content...</AppLayout.Main>
+    </AppLayout>
+  )
+}`
+
+const listCode = `import { GenericList } from "@/components/systems/generic-list/generic-list"
+
+export default function ListDemo() {
+  return (
+    <GenericList
+      data={users}
+      variant="card"
+      schema={{
+        primary: { key: "name", type: "text" },
+        secondary: { key: "email", type: "text" },
+        avatar: { key: "avatar", type: "avatar" },
+        trailing: { key: "role", type: "badge" }
+      }}
+    />
+  )
+}`
+
+const rendererCode = `import { GenericRenderer } from "@/components/systems/generic-renderer/generic-renderer"
+
+export default function Profile() {
+  return (
+    <GenericRenderer
+      data={user}
+      layout="grid"
+      columns={2}
+      schema={{
+        name: { key: "name", type: "text" },
+        role: { key: "role", type: "badge" },
+        progress: { key: "progress", type: "progress" }
+      }}
+    />
+  )
+}`
+
+const actionCode = `import { ActionButton, ActionProvider } from "@/components/systems/action/action-system"
+
+const actions = [
+  { id: "save", label: "Save", intent: "primary", run: () => save() },
+  { id: "delete", label: "Delete", intent: "danger", confirm: { title: "Sure?" }, run: () => del() }
+]
+
+export default function ActionDemo() {
+  return (
+    <ActionProvider actions={actions}>
+      <ActionButton action={actions[0]} />
+    </ActionProvider>
+  )
+}`
+
+const stateCode = `import { StateBoundary } from "@/components/systems/state/state-boundary"
+
+export default function AsyncPage() {
+  const { data, isLoading, error } = useQuery(...)
+
+  return (
+    <StateBoundary state={{ data, isLoading, isError: !!error }}>
+      {({ data }) => <List renderItems={data} />}
+    </StateBoundary>
+  )
+}`
+
+const motionCode = `import { Stagger, Transition } from "@/components/systems/motion/motion-system"
+
+export default function Animated() {
+  return (
+    <Stagger animation="slideInUp" className="space-y-2">
+      <div className="item">1</div>
+      <div className="item">2</div>
+    </Stagger>
+  )
+}`
+
+const gridCode = `import { GenericGrid } from "@/components/systems/generic-grid/generic-grid"
+
+export default function Gallery() {
+  return (
+    <GenericGrid minColumnWidth="300px">
+      <div>Card 1</div>
+      <div>Card 2</div>
+    </GenericGrid>
+  )
+}`
+
 export default function DemoPage() {
   const [activeTab, setActiveTab] = React.useState('table')
 
@@ -501,64 +711,77 @@ export default function DemoPage() {
     <div className="min-h-screen bg-[#0a0a0b] text-foreground">
         <AppLayout
             headerVariant="sticky"
-            sidebarWidth="260px"
+            sidebarWidth="280px"
         >
-            <AppLayout.Header className="justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
+            <AppLayout.Header className="justify-between border-b px-6 bg-background/50 backdrop-blur-md">
+                <div className="flex items-center gap-3">
+                    <div className="size-8 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
                         <Box className="size-5 text-primary-foreground" />
                     </div>
-                    <span className="font-bold text-lg tracking-tight">GenUI Systems</span>
+                    <div>
+                        <span className="font-bold text-lg tracking-tight block leading-none">GenUI</span>
+                        <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest mt-0.5">Systems Infrastructure</span>
+                    </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <Badge variant="outline" className="hidden sm:flex border-primary/20 text-primary">v0.1.0-alpha</Badge>
-                    <div className="size-8 rounded-full bg-muted border border-border" />
+                    <div className="hidden md:flex gap-4 mr-4 text-sm font-medium text-muted-foreground">
+                         <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
+                         <Link href="#" className="hover:text-foreground transition-colors">Components</Link>
+                         <Link href="#" className="hover:text-foreground transition-colors">Themes</Link>
+                    </div>
+                    <Badge variant="outline" className="hidden sm:flex border-primary/20 text-primary bg-primary/5">v0.1.0-alpha</Badge>
+                    <Link href="https://github.com/MEClouds/gen-ui" target="_blank">
+                        <Button variant="ghost" size="icon" className="size-8">
+                             <svg viewBox="0 0 24 24" className="size-4 fill-current"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </Button>
+                    </Link>
                 </div>
             </AppLayout.Header>
 
             <AppLayout.Sidebar 
-                header={<div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-2">Core Infrastructure</div>}
-                footer={
-                    <div className="p-2">
-                        <Button variant="ghost" className="w-full justify-start text-muted-foreground" size="sm">
-                            <Settings className="size-4 mr-2" />
-                            Settings
-                        </Button>
-                    </div>
-                }
+                className="border-r bg-muted/30 pt-4"
+                header={<div className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mb-4 px-3 opacity-50">Core Capabilities</div>}
             >
-                <div className="space-y-1">
+                <div className="space-y-1 px-1">
                     {navItems.map((item) => (
                         <Button
                             key={item.id}
                             variant={activeTab === item.id ? 'secondary' : 'ghost'}
                             className={cn(
-                                "w-full justify-start gap-3",
-                                activeTab === item.id ? "bg-primary/10 text-primary hover:bg-primary/20" : "text-muted-foreground"
+                                "w-full justify-start gap-3 h-10 px-3 transition-all duration-200 group",
+                                activeTab === item.id ? "bg-primary/10 text-primary hover:bg-primary/20" : "text-muted-foreground hover:translate-x-1"
                             )}
                             onClick={() => setActiveTab(item.id)}
                         >
-                            {item.icon}
-                            {item.label}
+                            <span className={cn(
+                                "p-1 rounded transition-colors",
+                                activeTab === item.id ? "bg-primary/10" : "bg-muted group-hover:bg-muted/80"
+                            )}>
+                                {item.icon}
+                            </span>
+                            <span className="font-medium">{item.label}</span>
                         </Button>
                     ))}
                 </div>
             </AppLayout.Sidebar>
 
-            <AppLayout.Main maxWidth="xl" centered padding="xl">
-                <div className="space-y-8">
+            <AppLayout.Main maxWidth="xl" centered padding="xl" className="py-12">
+                <div className="space-y-12">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
                     >
-                        <Badge variant="outline" className="mb-4 text-primary border-primary/20 bg-primary/10">Integrated Infrastructure</Badge>
-                        <h1 className="text-4xl font-bold tracking-tight mb-4">
-                            System Capabilities
+                        <div className="flex items-center gap-2 mb-4">
+                             <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase border-primary/20 text-primary bg-primary/10 px-2 py-0.5">Preview</Badge>
+                             <div className="h-px flex-1 bg-border" />
+                        </div>
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+                            The Preview <span className="text-muted-foreground font-light italic">Environment</span>
                         </h1>
-                        <p className="text-lg text-muted-foreground max-w-2xl">
+                        <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
                             GenUI provides atomic, registry-based systems for building complex React applications. 
-                            Each tab below demonstrates a different core system.
+                            Select a system from the sidebar to visualize its implementation and code architecture.
                         </p>
                     </motion.div>
 
@@ -569,42 +792,96 @@ export default function DemoPage() {
                             </TabsList>
                         </div>
 
-                        <TabsContent value="table" className="mt-0 focus-visible:outline-none">
-                            <TableDemo />
+                        <TabsContent value="table" className="mt-0 focus-visible:outline-none space-y-8">
+                             <ComponentPreview 
+                                title="Generic Table" 
+                                description="A polymorphic data table with selection, sorting, and custom cell rendering."
+                                code={tableCode}
+                             >
+                                <TableDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="list" className="mt-0 focus-visible:outline-none">
-                            <ListDemo />
+                            <ComponentPreview 
+                                title="Smart List" 
+                                description="A flexible list system that adapts to its data schema with multiple layout variants."
+                                code={listCode}
+                             >
+                                <ListDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="form" className="mt-0 focus-visible:outline-none">
-                            <FormDemo />
+                            <ComponentPreview 
+                                title="Generic Form" 
+                                description="Fully automated forms driven by Zod schemas. Handles validation and layout out of the box."
+                                code={formCode}
+                             >
+                                <FormDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="renderer" className="mt-0 focus-visible:outline-none">
-                            <RendererDemo />
+                            <ComponentPreview 
+                                title="Data Renderer" 
+                                description="A system to visualize complex data structures into typed, formatted UI components."
+                                code={rendererCode}
+                             >
+                                <RendererDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="action" className="mt-0 focus-visible:outline-none">
-                            <ActionDemo />
+                             <ComponentPreview 
+                                title="Action System" 
+                                description="Unified interaction handling with built-in intent management and confirmations."
+                                code={actionCode}
+                             >
+                                <ActionDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="state" className="mt-0 focus-visible:outline-none">
                             <div className="max-w-3xl mx-auto">
-                                <StateBoundaryDemo />
+                                <ComponentPreview 
+                                    title="State Boundary" 
+                                    description="A structural pattern to handle loading, error, and empty states consistently."
+                                    code={stateCode}
+                                >
+                                    <StateBoundaryDemo />
+                                </ComponentPreview>
                             </div>
                         </TabsContent>
 
                         <TabsContent value="motion" className="mt-0 focus-visible:outline-none">
-                            <MotionDemo />
+                            <ComponentPreview 
+                                title="Motion Infrastructure" 
+                                description="Declarative animation primitives focused on performance and reduced motion support."
+                                code={motionCode}
+                             >
+                                <MotionDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="grid" className="mt-0 focus-visible:outline-none">
-                            <GridDemo />
+                            <ComponentPreview 
+                                title="Dynamic Grid" 
+                                description="An intent-based grid system for responsive component layouts."
+                                code={gridCode}
+                             >
+                                <GridDemo />
+                             </ComponentPreview>
                         </TabsContent>
 
                         <TabsContent value="layout" className="mt-0 focus-visible:outline-none">
-                            <LayoutDemo />
+                             <ComponentPreview 
+                                title="Application Layout" 
+                                description="The structural shell for SaaS apps. Sidebar, header, and main content transitions."
+                                code={layoutCode}
+                             >
+                                <LayoutDemo />
+                             </ComponentPreview>
                         </TabsContent>
                     </Tabs>
                 </div>
@@ -613,3 +890,4 @@ export default function DemoPage() {
     </div>
   )
 }
+
