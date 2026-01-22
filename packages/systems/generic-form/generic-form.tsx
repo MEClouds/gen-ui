@@ -6,7 +6,7 @@
  */
 
 import * as React from 'react'
-import { useForm, Controller, useWatch, FormProvider } from 'react-hook-form'
+import { useForm, Controller, useWatch, FormProvider, get } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -71,6 +71,7 @@ interface FormFieldWrapperProps {
     error?: string
     children: React.ReactNode
     colSpan?: number
+    isHidden?: boolean
 }
 
 const FormFieldWrapper = React.memo(({
@@ -79,9 +80,14 @@ const FormFieldWrapper = React.memo(({
     error,
     children,
     colSpan,
+    isHidden,
 }: FormFieldWrapperProps) => {
     if (config.type === 'hidden') {
         return <>{children}</>
+    }
+
+    if (isHidden && !config.preserveState) {
+        return null
     }
 
     const showLabel = config.type !== 'checkbox' && config.type !== 'switch'
@@ -90,7 +96,8 @@ const FormFieldWrapper = React.memo(({
         <div
             className={cn(
                 'flex flex-col gap-2',
-                colSpan && colSpanMap[colSpan]
+                colSpan && colSpanMap[colSpan],
+                isHidden && 'hidden'
             )}
         >
             {showLabel && config.label && (
@@ -170,7 +177,11 @@ const ConnectedField = React.memo(({
     renderField,
 }: ConnectedFieldProps) => {
     // Local watch for conditional logic - only this component re-renders
-    const currentValues = useWatch({ control })
+    // If dependsOn is provided, only watch those fields. Otherwise, watch all.
+    const currentValues = useWatch({ 
+        control,
+        name: config.dependsOn as any
+    })
 
     // Check if field should be hidden
     const isHidden = React.useMemo(() => {
@@ -180,7 +191,8 @@ const ConnectedField = React.memo(({
         return config.hidden ?? false
     }, [config.hidden, currentValues])
 
-    if (isHidden) return null
+    // Handle state preservation when hidden
+    if (isHidden && !config.preserveState) return null
 
     // Check if field should be disabled
     const isDisabled = (() => {
@@ -192,7 +204,7 @@ const ConnectedField = React.memo(({
         return false
     })()
 
-    const fieldError = errors[name]
+    const fieldError = get(errors, name)
     const errorMessage = fieldError?.message as string | undefined
     const readOnly = formReadOnly || config.readOnly
 
@@ -213,6 +225,7 @@ const ConnectedField = React.memo(({
                     config={config}
                     error={errorMessage}
                     colSpan={colSpan}
+                    isHidden={isHidden}
                 >
                     {(() => {
                         // 1. Custom render function prop

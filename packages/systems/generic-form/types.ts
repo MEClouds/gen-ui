@@ -85,6 +85,16 @@ export interface BaseFieldConfig {
     disabledWhen?: (values: Record<string, unknown>) => boolean
 
     /**
+     * Fields this field depends on for conditional logic
+     */
+    dependsOn?: string | string[]
+
+    /**
+     * Preserve field value when hidden
+     */
+    preserveState?: boolean
+
+    /**
      * Auto-focus this field
      */
     autoFocus?: boolean
