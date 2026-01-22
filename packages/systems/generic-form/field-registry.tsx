@@ -39,7 +39,7 @@ import type {
 // Text Field Renderer
 // ============================================================================
 
-function TextFieldRenderer({
+const TextFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -48,7 +48,7 @@ function TextFieldRenderer({
     disabled,
     readOnly,
     config,
-}: FieldRendererProps<string>) {
+}: FieldRendererProps<string>) => {
     const textConfig = config as TextFieldConfig
 
     return (
@@ -72,13 +72,13 @@ function TextFieldRenderer({
             className={cn(textConfig.className)}
         />
     )
-}
+})
 
 // ============================================================================
 // Number Field Renderer
 // ============================================================================
 
-function NumberFieldRenderer({
+const NumberFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -87,7 +87,7 @@ function NumberFieldRenderer({
     disabled,
     readOnly,
     config,
-}: FieldRendererProps<number>) {
+}: FieldRendererProps<number>) => {
     const numberConfig = config as NumberFieldConfig
 
     return (
@@ -113,13 +113,13 @@ function NumberFieldRenderer({
             className={cn(numberConfig.className)}
         />
     )
-}
+})
 
 // ============================================================================
 // Textarea Field Renderer
 // ============================================================================
 
-function TextareaFieldRenderer({
+const TextareaFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -128,7 +128,7 @@ function TextareaFieldRenderer({
     disabled,
     readOnly,
     config,
-}: FieldRendererProps<string>) {
+}: FieldRendererProps<string>) => {
     const textareaConfig = config as TextareaFieldConfig
 
     return (
@@ -155,13 +155,13 @@ function TextareaFieldRenderer({
             )}
         />
     )
-}
+})
 
 // ============================================================================
 // Select Field Renderer
 // ============================================================================
 
-function SelectFieldRenderer({
+const SelectFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -169,7 +169,7 @@ function SelectFieldRenderer({
     error,
     disabled,
     config,
-}: FieldRendererProps<string | number>) {
+}: FieldRendererProps<string | number>) => {
     const selectConfig = config as SelectFieldConfig
     const [options, setOptions] = React.useState<SelectOption[]>([])
     const [isLoading, setIsLoading] = React.useState(false)
@@ -225,13 +225,13 @@ function SelectFieldRenderer({
             </SelectContent>
         </Select>
     )
-}
+})
 
 // ============================================================================
 // Checkbox Field Renderer
 // ============================================================================
 
-function CheckboxFieldRenderer({
+const CheckboxFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -239,7 +239,7 @@ function CheckboxFieldRenderer({
     error,
     disabled,
     config,
-}: FieldRendererProps<boolean>) {
+}: FieldRendererProps<boolean>) => {
     const checkboxConfig = config as CheckboxFieldConfig
 
     return (
@@ -264,13 +264,13 @@ function CheckboxFieldRenderer({
             )}
         </div>
     )
-}
+})
 
 // ============================================================================
 // Switch Field Renderer
 // ============================================================================
 
-function SwitchFieldRenderer({
+const SwitchFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -278,7 +278,7 @@ function SwitchFieldRenderer({
     error,
     disabled,
     config,
-}: FieldRendererProps<boolean>) {
+}: FieldRendererProps<boolean>) => {
     const switchConfig = config as SwitchFieldConfig
 
     return (
@@ -303,13 +303,13 @@ function SwitchFieldRenderer({
             )}
         </div>
     )
-}
+})
 
 // ============================================================================
 // Radio Field Renderer
 // ============================================================================
 
-function RadioFieldRenderer({
+const RadioFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -317,7 +317,7 @@ function RadioFieldRenderer({
     error,
     disabled,
     config,
-}: FieldRendererProps<string | number>) {
+}: FieldRendererProps<string | number>) => {
     const radioConfig = config as RadioFieldConfig
 
     return (
@@ -354,13 +354,13 @@ function RadioFieldRenderer({
             ))}
         </RadioGroup>
     )
-}
+})
 
 // ============================================================================
 // Range Field Renderer
 // ============================================================================
 
-function RangeFieldRenderer({
+const RangeFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -368,7 +368,7 @@ function RangeFieldRenderer({
     error,
     disabled,
     config,
-}: FieldRendererProps<number>) {
+}: FieldRendererProps<number>) => {
     const rangeConfig = config as RangeFieldConfig
 
     return (
@@ -393,13 +393,13 @@ function RangeFieldRenderer({
             )}
         </div>
     )
-}
+})
 
 // ============================================================================
 // Date Field Renderer
 // ============================================================================
 
-function DateFieldRenderer({
+const DateFieldRenderer = React.memo(({
     name,
     value,
     onChange,
@@ -408,7 +408,7 @@ function DateFieldRenderer({
     disabled,
     readOnly,
     config,
-}: FieldRendererProps<string>) {
+}: FieldRendererProps<string>) => {
     const inputType = config.type === 'datetime' ? 'datetime-local' : config.type
 
     return (
@@ -428,18 +428,18 @@ function DateFieldRenderer({
             className={cn(config.className)}
         />
     )
-}
+})
 
 // ============================================================================
 // Hidden Field Renderer
 // ============================================================================
 
-function HiddenFieldRenderer({
+const HiddenFieldRenderer = React.memo(({
     name,
     value,
-}: FieldRendererProps<string>) {
+}: FieldRendererProps<string>) => {
     return <input type="hidden" name={name} value={value ?? ''} />
-}
+})
 
 // ============================================================================
 // Default Field Registry

@@ -6,7 +6,7 @@
  */
 
 import * as React from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, useWatch, FormProvider } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -73,13 +73,13 @@ interface FormFieldWrapperProps {
     colSpan?: number
 }
 
-function FormFieldWrapper({
+const FormFieldWrapper = React.memo(({
     name,
     config,
     error,
     children,
     colSpan,
-}: FormFieldWrapperProps) {
+}: FormFieldWrapperProps) => {
     if (config.type === 'hidden') {
         return <>{children}</>
     }
@@ -132,7 +132,143 @@ function FormFieldWrapper({
             )}
         </div>
     )
+})
+
+FormFieldWrapper.displayName = 'FormFieldWrapper'
+
+// ============================================================================
+// Connected Field Component
+// ============================================================================
+
+interface ConnectedFieldProps {
+    name: string
+    config: FieldConfig
+    control: any
+    errors: any
+    isLoading?: boolean
+    disabled?: boolean
+    readOnly?: boolean
+    fieldRegistry: any
+    renderField?: (props: any) => React.ReactNode
 }
+
+/**
+ * ConnectedField
+ * 
+ * Subscribes to form state locally using useWatch, ensuring that ONLY this
+ * specific field re-renders when form values change, rather than the entire form.
+ */
+const ConnectedField = React.memo(({
+    name,
+    config,
+    control,
+    errors,
+    isLoading,
+    disabled: formDisabled,
+    readOnly: formReadOnly,
+    fieldRegistry,
+    renderField,
+}: ConnectedFieldProps) => {
+    // Local watch for conditional logic - only this component re-renders
+    const currentValues = useWatch({ control })
+
+    // Check if field should be hidden
+    const isHidden = React.useMemo(() => {
+        if (typeof config.hidden === 'function') {
+            return config.hidden(currentValues as Record<string, unknown>)
+        }
+        return config.hidden ?? false
+    }, [config.hidden, currentValues])
+
+    if (isHidden) return null
+
+    // Check if field should be disabled
+    const isDisabled = (() => {
+        if (formDisabled) return true
+        if (config.disabled) return true
+        if (config.disabledWhen) {
+            return config.disabledWhen(currentValues as Record<string, unknown>)
+        }
+        return false
+    })()
+
+    const fieldError = errors[name]
+    const errorMessage = fieldError?.message as string | undefined
+    const readOnly = formReadOnly || config.readOnly
+
+    // Resolve responsive colSpan
+    const colSpan = typeof config.colSpan === 'number'
+        ? config.colSpan
+        : typeof config.colSpan === 'object'
+            ? (config.colSpan as Record<string, number>).base ?? 1
+            : 1
+
+    return (
+        <Controller
+            name={name as any}
+            control={control}
+            render={({ field }) => (
+                <FormFieldWrapper
+                    name={name}
+                    config={config}
+                    error={errorMessage}
+                    colSpan={colSpan}
+                >
+                    {(() => {
+                        // 1. Custom render function prop
+                        if (renderField) {
+                            return renderField({
+                                name,
+                                config,
+                                value: field.value,
+                                error: errorMessage,
+                                onChange: field.onChange,
+                                onBlur: field.onBlur,
+                                disabled: isDisabled || isLoading,
+                                readOnly: !!readOnly,
+                            })
+                        }
+
+                        // 2. Custom field type in config
+                        if (config.type === 'custom' && 'render' in config) {
+                            return config.render({
+                                value: field.value,
+                                onChange: field.onChange,
+                                onBlur: field.onBlur,
+                                error: errorMessage,
+                                name,
+                                disabled: isDisabled || isLoading,
+                                readOnly: !!readOnly,
+                            })
+                        }
+
+                        // 3. Registry-based renderer
+                        const FieldRenderer = fieldRegistry[config.type]
+                        if (!FieldRenderer) {
+                            console.warn(`No renderer found for field type: ${config.type}`)
+                            return null
+                        }
+
+                        return (
+                            <FieldRenderer
+                                name={name}
+                                value={field.value}
+                                onChange={field.onChange}
+                                onBlur={field.onBlur}
+                                error={errorMessage}
+                                disabled={isDisabled || isLoading}
+                                readOnly={!!readOnly}
+                                config={config}
+                            />
+                        )
+                    })()}
+                </FormFieldWrapper>
+            )}
+        />
+    )
+})
+
+ConnectedField.displayName = 'ConnectedField'
 
 // ============================================================================
 // Form Section Component
@@ -300,139 +436,21 @@ export function GenericForm<T extends FormSchema>({
         return Object.keys(fields)
     }, [fields, layout?.order])
 
-    // Get current form values for conditional logic
-    const currentValues = watch()
-
-    // Check if field should be hidden
-    const isFieldHidden = (config: FieldConfig): boolean => {
-        if (typeof config.hidden === 'function') {
-            return config.hidden(currentValues as Record<string, unknown>)
-        }
-        return config.hidden ?? false
-    }
-
-    // Check if field should be disabled
-    const isFieldDisabled = (config: FieldConfig): boolean => {
-        if (disabled) return true
-        if (config.disabled) return true
-        if (config.disabledWhen) {
-            return config.disabledWhen(currentValues as Record<string, unknown>)
-        }
-        return false
-    }
-
     // Render a single field
-    const renderFormField = (name: string) => {
-        const config = fields[name as keyof typeof fields]
-        if (!config) return null
-        if (isFieldHidden(config)) return null
-
-        const fieldError = errors[name as keyof typeof errors]
-        const errorMessage = fieldError?.message as string | undefined
-
-        const fieldDisabled = isFieldDisabled(config) || isLoading
-        const fieldReadOnly = readOnly || config.readOnly
-
-        // Resolve responsive colSpan
-        const colSpan = typeof config.colSpan === 'number'
-            ? config.colSpan
-            : typeof config.colSpan === 'object'
-                ? (config.colSpan as Record<string, number>).base ?? 1
-                : 1
-
-        // Custom field renderer
-        if (renderField) {
-            return (
-                <Controller
-                    key={name}
-                    name={name as any}
-                    control={control}
-                    render={({ field }) => (
-                        <FormFieldWrapper
-                            name={name}
-                            config={config}
-                            error={errorMessage}
-                            colSpan={colSpan}
-                        >
-                            {renderField({
-                                name,
-                                config,
-                                value: field.value,
-                                error: errorMessage,
-                                onChange: field.onChange,
-                                onBlur: field.onBlur,
-                                disabled: fieldDisabled,
-                                readOnly: !!fieldReadOnly,
-                            })}
-                        </FormFieldWrapper>
-                    )}
-                />
-            )
-        }
-
-        // Custom field type
-        if (config.type === 'custom' && 'render' in config) {
-            return (
-                <Controller
-                    key={name}
-                    name={name as any}
-                    control={control}
-                    render={({ field }) => (
-                        <FormFieldWrapper
-                            name={name}
-                            config={config}
-                            error={errorMessage}
-                            colSpan={colSpan}
-                        >
-                            {config.render({
-                                value: field.value,
-                                onChange: field.onChange,
-                                onBlur: field.onBlur,
-                                error: errorMessage,
-                                name,
-                                disabled: fieldDisabled,
-                                readOnly: fieldReadOnly,
-                            })}
-                        </FormFieldWrapper>
-                    )}
-                />
-            )
-        }
-
-        // Get field renderer from registry
-        const FieldRenderer = fieldRegistry[config.type]
-        if (!FieldRenderer) {
-            console.warn(`No renderer found for field type: ${config.type}`)
-            return null
-        }
-
-        return (
-            <Controller
-                key={name}
-                name={name as any}
-                control={control}
-                render={({ field }) => (
-                    <FormFieldWrapper
-                        name={name}
-                        config={config}
-                        error={errorMessage}
-                        colSpan={colSpan}
-                    >
-                        <FieldRenderer
-                            name={name}
-                            value={field.value}
-                            onChange={field.onChange}
-                            onBlur={field.onBlur}
-                            error={errorMessage}
-                            disabled={fieldDisabled}
-                            readOnly={fieldReadOnly}
-                            config={config}
-                        />
-                    </FormFieldWrapper>
-                )}
-            />
-        )
-    }
+    const renderFormField = (name: string) => (
+        <ConnectedField
+            key={name}
+            name={name}
+            config={fields[name as keyof typeof fields]!}
+            control={control}
+            errors={errors}
+            isLoading={isLoading}
+            disabled={disabled}
+            readOnly={readOnly}
+            fieldRegistry={fieldRegistry}
+            renderField={renderField}
+        />
+    )
 
     // Render fields by section or flat
     const renderFields = () => {
