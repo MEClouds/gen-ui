@@ -66,7 +66,7 @@ export function Hero() {
               className="text-sm font-medium text-white/70"
               style={{ fontFamily: 'JetBrains Mono, monospace' }}
             >
-              v1.0 — Now Available
+              v0.0.1 — Now Available
             </span>
           </div>
         </motion.div>
@@ -116,10 +116,10 @@ export function Hero() {
           <Button
             size="lg"
             variant="outline"
-            className="border-white/20 text-white hover:bg-white/10 px-8 h-12 text-sm font-medium"
+            className="border-white/20 text-black hover:bg-white/50 cursor-pointer px-8 h-12 text-sm font-medium"
             style={{ fontFamily: 'JetBrains Mono, monospace' }}
             onClick={() => {
-              navigator.clipboard.writeText('npx shadcn@latest add https://gen-ui-eta-two.vercel.app/r/form')
+              navigator.clipboard.writeText('npx shadcn@latest add https://gen-ui-eta-two.vercel.app/r/generic-form')
             }}
           >
             npx shadcn add ...
@@ -209,23 +209,20 @@ export function Hero() {
 }
 
 function highlightSyntax(line: string): React.ReactNode {
-  // Simple syntax highlighting
-  const keywords = ['import', 'from', 'const', 'export']
-  const types = ['z', 'string', 'email', 'enum']
-
+  // Escape HTML characters first to prevent them from being parsed as tags
   let result = line
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
 
-  // Highlight strings
+  // Strings
   result = result.replace(
-    /'([^']+)'/g,
-    '<span class="text-emerald-400">\'$1\'</span>',
-  )
-  result = result.replace(
-    /"([^"]+)"/g,
-    '<span class="text-emerald-400">"$1"</span>',
+    /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)/g,
+    '<span class="text-emerald-400">$1</span>',
   )
 
-  // Highlight keywords
+  // Keywords
+  const keywords = ['import', 'from', 'const', 'export', 'return', 'async', 'await']
   keywords.forEach((kw) => {
     result = result.replace(
       new RegExp(`\\b${kw}\\b`, 'g'),
@@ -233,11 +230,20 @@ function highlightSyntax(line: string): React.ReactNode {
     )
   })
 
-  // Highlight JSX tags
+  // JSX/Components (tags like <GenericForm or </GenericForm)
   result = result.replace(
-    /(&lt;|<)(\/?)(\w+)/g,
+    /(&lt;)(\/)?([a-zA-Z][\w-]*)/g,
     '$1$2<span class="text-cyan-400">$3</span>',
   )
+
+  // Types/Globals
+  const types = ['z', 'string', 'email', 'enum', 'boolean']
+  types.forEach((t) => {
+    result = result.replace(
+      new RegExp(`\\b${t}\\b`, 'g'),
+      `<span class="text-blue-400">${t}</span>`,
+    )
+  })
 
   return <span dangerouslySetInnerHTML={{ __html: result }} />
 }

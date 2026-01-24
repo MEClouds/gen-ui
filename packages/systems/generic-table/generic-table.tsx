@@ -36,6 +36,7 @@ import {
     ChevronDown,
     ChevronUp,
 } from 'lucide-react'
+import { useStableId } from '../core/hooks'
 import type { GenericTableProps, ColumnDef, CellContext } from './types'
 import type { Identifiable, SortDirection } from '../core/types'
 
@@ -99,7 +100,7 @@ interface TableHeaderCellProps<T> {
     onSort: (columnId: string) => void
 }
 
-function TableHeaderCell<T>({
+const TableHeaderCell = React.memo(function TableHeaderCell<T>({
     column,
     sortable,
     currentSort,
@@ -148,7 +149,7 @@ function TableHeaderCell<T>({
             )}
         </TableHead>
     )
-}
+}) as <T>(props: TableHeaderCellProps<T>) => React.ReactElement
 
 // ============================================================================
 // Table Data Cell
@@ -160,15 +161,15 @@ interface TableDataCellProps<T> {
     column: ColumnDef<T>
 }
 
-function TableDataCell<T>({ row, rowIndex, column }: TableDataCellProps<T>) {
+const TableDataCell = React.memo(function TableDataCell<T>({ row, rowIndex, column }: TableDataCellProps<T>) {
     const value = getCellValue(row, column)
 
-    const cellContext: CellContext<T> = {
+    const cellContext: CellContext<T> = React.useMemo(() => ({
         value,
         row,
         rowIndex,
         column,
-    }
+    }), [value, row, rowIndex, column])
 
     const content = column.cell
         ? column.cell(cellContext)
@@ -187,7 +188,7 @@ function TableDataCell<T>({ row, rowIndex, column }: TableDataCellProps<T>) {
             {content}
         </TableCell>
     )
-}
+}) as <T>(props: TableDataCellProps<T>) => React.ReactElement
 
 // ============================================================================
 // Pagination Component
@@ -202,7 +203,7 @@ interface PaginationProps {
     onPageSizeChange: (size: number) => void
 }
 
-function Pagination({
+const Pagination = React.memo(function Pagination({
     page,
     pageSize,
     total,
@@ -284,7 +285,7 @@ function Pagination({
             </div>
         </div>
     )
-}
+})
 
 // ============================================================================
 // Loading Skeleton
@@ -328,56 +329,48 @@ function TableEmptyState({ colSpan }: { colSpan: number }) {
  * GenericTable
  * 
  * A headless data table with sorting, filtering, pagination, and selection.
- * 
- * @example
- * ```tsx
- * <GenericTable
- *   data={users}
- *   columns={[
- *     { id: 'name', header: 'Name', accessorKey: 'name', sortable: true },
- *     { id: 'email', header: 'Email', accessorKey: 'email' },
- *     { id: 'role', header: 'Role', accessorKey: 'role', cell: ({ value }) => <Badge>{value}</Badge> },
- *   ]}
- *   selectable="multiple"
- *   sortable
- *   paginated
- * />
- * ```
  */
-export function GenericTable<T extends Identifiable>({
-    data,
-    columns,
-    selectable = 'none',
-    selected: controlledSelected,
-    onSelectionChange,
-    onRowClick,
-    sortable = false,
-    sort: controlledSort,
-    onSortChange,
-    paginated = false,
-    pagination: controlledPagination,
-    onPaginationChange,
-    pageSizeOptions = [10, 20, 50, 100],
-    expandable = false,
-    expanded: controlledExpanded,
-    onExpandedChange,
-    renderExpandedRow,
-    stickyHeader = false,
-    striped = false,
-    hoverable = true,
-    compact = false,
-    bordered = false,
-    isLoading = false,
-    renderLoading,
-    renderEmpty,
-    className,
-    tableClassName,
-    headerClassName,
-    bodyClassName,
-    rowClassName,
-    caption,
-    'aria-label': ariaLabel,
-}: GenericTableProps<T>) {
+export const GenericTable = React.forwardRef(function GenericTable<T extends Identifiable>(
+    props: GenericTableProps<T>,
+    ref: React.ForwardedRef<HTMLDivElement>
+) {
+    const {
+        data,
+        columns,
+        selectable = 'none',
+        selected: controlledSelected,
+        onSelectionChange,
+        onRowClick,
+        sortable = false,
+        sort: controlledSort,
+        onSortChange,
+        paginated = false,
+        pagination: controlledPagination,
+        onPaginationChange,
+        pageSizeOptions = [10, 20, 50, 100],
+        expandable = false,
+        expanded: controlledExpanded,
+        onExpandedChange,
+        renderExpandedRow,
+        stickyHeader = false,
+        striped = false,
+        hoverable = true,
+        compact = false,
+        bordered = false,
+        isLoading = false,
+        renderLoading,
+        renderEmpty,
+        className,
+        tableClassName,
+        headerClassName,
+        bodyClassName,
+        rowClassName,
+        caption,
+        'aria-label': ariaLabel,
+    } = props
+
+    const stableId = useStableId()
+
     // Internal state
     const [internalSort, setInternalSort] = React.useState<{ column: string; direction: SortDirection } | null>(null)
     const [internalSelected, setInternalSelected] = React.useState<Set<string | number>>(new Set())
@@ -396,17 +389,17 @@ export function GenericTable<T extends Identifiable>({
     const pagination = controlledPagination ?? internalPagination
 
     // Visible columns with IDs
-    const visibleColumns = React.useMemo(() => 
+    const visibleColumns = React.useMemo<ColumnDef<T>[]>(() => 
         columns
             .filter((col) => !col.hidden)
-            .map((col) => ({
+            .map((col, index) => ({
                 ...col,
-                id: col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : Math.random().toString(36).substr(2, 9))
+                id: col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : `${stableId}-col-${index}`)
             })),
-    [columns])
+    [columns, stableId])
 
-    // Handle sort
-    const handleSort = (columnId: string) => {
+    // Memoized handlers
+    const handleSort = React.useCallback((columnId: string) => {
         const newSort = sort?.column === columnId
             ? sort.direction === 'asc'
                 ? { column: columnId, direction: 'desc' as SortDirection }
@@ -418,10 +411,9 @@ export function GenericTable<T extends Identifiable>({
         } else {
             setInternalSort(newSort)
         }
-    }
+    }, [sort, onSortChange])
 
-    // Handle selection
-    const handleSelectAll = () => {
+    const handleSelectAll = React.useCallback(() => {
         const allIds = data.map((row) => row.id)
         const allSelected = allIds.every((id) => selected.has(id))
 
@@ -432,9 +424,9 @@ export function GenericTable<T extends Identifiable>({
         } else {
             setInternalSelected(newSelected)
         }
-    }
+    }, [data, selected, onSelectionChange])
 
-    const handleSelectRow = (id: string | number) => {
+    const handleSelectRow = React.useCallback((id: string | number) => {
         const newSelected = new Set(selected)
         if (newSelected.has(id)) {
             newSelected.delete(id)
@@ -450,10 +442,9 @@ export function GenericTable<T extends Identifiable>({
         } else {
             setInternalSelected(newSelected)
         }
-    }
+    }, [selected, selectable, onSelectionChange])
 
-    // Handle expansion
-    const handleToggleExpand = (id: string | number) => {
+    const handleToggleExpand = React.useCallback((id: string | number) => {
         const newExpanded = new Set(expanded)
         if (newExpanded.has(id)) {
             newExpanded.delete(id)
@@ -466,19 +457,18 @@ export function GenericTable<T extends Identifiable>({
         } else {
             setInternalExpanded(newExpanded)
         }
-    }
+    }, [expanded, onExpandedChange])
 
-    // Handle pagination
-    const handlePageChange = (page: number) => {
+    const handlePageChange = React.useCallback((page: number) => {
         const newPagination = { ...pagination, page }
         if (onPaginationChange) {
             onPaginationChange(newPagination)
         } else {
             setInternalPagination(newPagination)
         }
-    }
+    }, [pagination, onPaginationChange])
 
-    const handlePageSizeChange = (pageSize: number) => {
+    const handlePageSizeChange = React.useCallback((pageSize: number) => {
         const newPagination = {
             ...pagination,
             pageSize,
@@ -490,43 +480,50 @@ export function GenericTable<T extends Identifiable>({
         } else {
             setInternalPagination(newPagination)
         }
-    }
+    }, [pagination, onPaginationChange])
 
     // Process data
-    let processedData = [...data]
+    const processedData = React.useMemo(() => {
+        let result = [...data]
 
-    // Sort
-    if (sort) {
-        const column = columns.find((col) => col.id === sort.column)
-        if (column) {
-            processedData.sort((a, b) => {
-                if (column.sortFn) {
-                    return column.sortFn(a, b, sort.direction)
-                }
-                return defaultSort(a, b, column, sort.direction)
-            })
+        // Sort
+        if (sort) {
+            const column = columns.find((col) => col.id === sort.column)
+            if (column) {
+                result.sort((a, b) => {
+                    if (column.sortFn) {
+                        return column.sortFn(a, b, sort.direction)
+                    }
+                    return defaultSort(a, b, column, sort.direction)
+                })
+            }
         }
-    }
 
-    // Paginate
-    if (paginated) {
-        const start = (pagination.page - 1) * pagination.pageSize
-        const end = start + pagination.pageSize
-        processedData = processedData.slice(start, end)
-    }
+        // Paginate
+        if (paginated) {
+            const start = (pagination.page - 1) * pagination.pageSize
+            const end = start + pagination.pageSize
+            result = result.slice(start, end)
+        }
+
+        return result
+    }, [data, sort, columns, paginated, pagination.page, pagination.pageSize])
 
     // Calculate column count
-    const columnCount = visibleColumns.length +
+    const columnCount = React.useMemo(() => 
+        visibleColumns.length +
         (selectable !== 'none' ? 1 : 0) +
-        (expandable ? 1 : 0)
+        (expandable ? 1 : 0),
+    [visibleColumns.length, selectable, expandable])
 
     // Check if all visible rows are selected
-    const allSelected = processedData.length > 0 &&
-        processedData.every((row) => selected.has(row.id))
-    const someSelected = processedData.some((row) => selected.has(row.id))
+    const { allSelected, someSelected } = React.useMemo(() => ({
+        allSelected: processedData.length > 0 && processedData.every((row) => selected.has(row.id)),
+        someSelected: processedData.some((row) => selected.has(row.id))
+    }), [processedData, selected])
 
     return (
-        <div className={cn('w-full', className)}>
+        <div ref={ref} className={cn('w-full', className)}>
             <div className={cn('rounded-md', bordered && 'border')}>
                 <Table className={tableClassName}>
                     {caption && <caption className="sr-only">{caption}</caption>}
@@ -540,7 +537,7 @@ export function GenericTable<T extends Identifiable>({
                                         <Checkbox
                                             checked={allSelected ? true : someSelected ? 'indeterminate' : false}
                                             onCheckedChange={handleSelectAll}
-                                            aria-label="Select all"
+                                            aria-label="Select all rows"
                                         />
                                     )}
                                 </TableHead>
@@ -663,6 +660,8 @@ export function GenericTable<T extends Identifiable>({
             )}
         </div>
     )
-}
+}) as <T extends Identifiable>(
+    props: GenericTableProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> }
+) => React.ReactElement
 
 export type { GenericTableProps, ColumnDef, CellContext }

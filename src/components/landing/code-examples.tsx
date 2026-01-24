@@ -247,20 +247,16 @@ export function CodeExamples() {
 }
 
 function highlightLine(line: string): React.ReactNode {
+  // Escape HTML characters first to prevent them from being parsed as tags
   let result = line
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
 
   // Strings
   result = result.replace(
-    /'([^']+)'/g,
-    '<span class="text-emerald-400">\'$1\'</span>',
-  )
-  result = result.replace(
-    /"([^"]+)"/g,
-    '<span class="text-emerald-400">"$1"</span>',
-  )
-  result = result.replace(
-    /`([^`]+)`/g,
-    '<span class="text-emerald-400">`$1`</span>',
+    /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)/g,
+    '<span class="text-emerald-400">$1</span>',
   )
 
   // Keywords
@@ -273,6 +269,8 @@ function highlightLine(line: string): React.ReactNode {
     'const',
     'async',
     'await',
+    'default',
+    'type',
   ]
   keywords.forEach((kw) => {
     result = result.replace(
@@ -281,8 +279,26 @@ function highlightLine(line: string): React.ReactNode {
     )
   })
 
+  // JSX/Components (tags like <GenericForm or </GenericForm)
+  result = result.replace(
+    /(&lt;)(\/)?([a-zA-Z][\w-]*)/g,
+    '$1$2<span class="text-cyan-400">$3</span>',
+  )
+
+  // Types/Globals
+  const types = ['z', 'string', 'email', 'enum', 'boolean', 'number']
+  types.forEach((t) => {
+    result = result.replace(
+      new RegExp(`\\b${t}\\b`, 'g'),
+      `<span class="text-blue-400">${t}</span>`,
+    )
+  })
+
   // Comments
-  result = result.replace(/(\/\/.*)$/g, '<span class="text-white/30">$1</span>')
+  result = result.replace(
+    /(\/\/.*)$/g,
+    '<span class="text-white/30">$1</span>',
+  )
 
   return <span dangerouslySetInnerHTML={{ __html: result }} />
 }
