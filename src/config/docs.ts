@@ -47,8 +47,16 @@ export const docsConfig: { sidebarNav: SidebarSection[] } = {
           href: "/docs/systems/generic-grid",
         },
         {
+          title: "Generic List",
+          href: "/docs/systems/generic-list",
+        },
+        {
           title: "Action System",
           href: "/docs/systems/action",
+        },
+        {
+          title: "Motion System",
+          href: "/docs/systems/motion",
         },
       ],
     },
