@@ -1,0 +1,18 @@
+{
+  "name": "generic-cart",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["core", "utils"],
+  "files": [
+    {
+      "path": "packages/systems/storefront/generic-cart.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/storefront/generic-cart.tsx"
+    },
+    {
+      "path": "packages/systems/storefront/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/storefront/types.ts"
+    }
+  ]
+}

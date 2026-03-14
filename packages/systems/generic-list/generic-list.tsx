@@ -327,6 +327,7 @@ export function GenericList<T extends Identifiable>({
     const selection = useSelectionState<string | number>({
         mode: selectable,
         initialSelected: controlledSelected ? Array.from(controlledSelected) : [],
+        allIds: data.map((item) => item.id),
         onSelectionChange: (selected) => onSelectionChange?.(new Set(selected)),
     })
 

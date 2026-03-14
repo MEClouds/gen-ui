@@ -311,6 +311,7 @@ export function usePagination({
 export interface UseSelectionOptions<T> {
     mode?: 'none' | 'single' | 'multiple'
     initialSelected?: T[]
+    allIds?: T[]
     onSelectionChange?: (selected: T[]) => void
 }
 
@@ -320,10 +321,15 @@ export interface UseSelectionOptions<T> {
 export function useSelectionState<T = string | number>({
     mode = 'none',
     initialSelected = [],
+    allIds = [],
     onSelectionChange,
 }: UseSelectionOptions<T> = {}): SelectionState<T> {
     const [selected, setSelected] = React.useState<Set<T>>(new Set(initialSelected))
     const allIdsRef = React.useRef<T[]>([])
+
+    React.useEffect(() => {
+        allIdsRef.current = allIds
+    }, [allIds])
 
     const updateSelected = React.useCallback(
         (next: Set<T>) => {

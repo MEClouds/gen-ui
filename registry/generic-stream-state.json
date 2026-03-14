@@ -1,0 +1,18 @@
+{
+  "name": "generic-stream-state",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["core", "utils"],
+  "files": [
+    {
+      "path": "packages/systems/ai-chat/generic-stream-state.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/ai-chat/generic-stream-state.tsx"
+    },
+    {
+      "path": "packages/systems/ai-chat/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/ai-chat/types.ts"
+    }
+  ]
+}

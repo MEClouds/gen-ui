@@ -14,6 +14,14 @@
     "type": "registry:ui"
   },
   {
+    "name": "ai-chat-system",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "app-layout",
     "dependencies": [
       "lucide-react"
@@ -28,6 +36,70 @@
   },
   {
     "name": "core",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-cart",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "cart",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-catalog",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "catalog",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-chat-shell",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "chat-shell",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-checkout-flow",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "checkout-flow",
     "dependencies": [],
     "registryDependencies": [
       "utils"
@@ -123,6 +195,38 @@
     "type": "registry:ui"
   },
   {
+    "name": "generic-message-renderer",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "message-renderer",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-pdp",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "pdp",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "generic-renderer",
     "dependencies": [
       "lucide-react"
@@ -145,6 +249,22 @@
       "badge",
       "avatar",
       "progress"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "generic-stream-state",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "stream-state",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
     ],
     "type": "registry:ui"
   },
@@ -181,6 +301,22 @@
     "type": "registry:ui"
   },
   {
+    "name": "generic-tool-call",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "tool-call",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "motion",
     "dependencies": [],
     "registryDependencies": [
@@ -197,6 +333,14 @@
       "utils",
       "button",
       "skeleton"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "storefront-system",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
     ],
     "type": "registry:ui"
   }

@@ -97,6 +97,46 @@ export default function InstallationPage() {
                   <td className="px-4 py-3 font-medium text-white">Motion System</td>
                   <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/motion</code></td>
                 </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Storefront System</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/storefront-system</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">AI Chat System</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/ai-chat-system</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Catalog</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-catalog</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic PDP</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-pdp</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Cart</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-cart</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Checkout Flow</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-checkout-flow</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Chat Shell</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-chat-shell</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Message Renderer</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-message-renderer</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Tool Call</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-tool-call</code></td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-medium text-white">Generic Stream State</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/generic-stream-state</code></td>
+                </tr>
               </tbody>
             </table>
           </div>
