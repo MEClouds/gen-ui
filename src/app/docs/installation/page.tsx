@@ -86,6 +86,10 @@ export default function InstallationPage() {
                   <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/action-system</code></td>
                 </tr>
                 <tr>
+                  <td className="px-4 py-3 font-medium text-white">Theme System</td>
+                  <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/theme-system</code></td>
+                </tr>
+                <tr>
                   <td className="px-4 py-3 font-medium text-white">App Layout</td>
                   <td className="px-4 py-3 text-white/50"><code className="font-mono">/r/app-layout</code></td>
                 </tr>

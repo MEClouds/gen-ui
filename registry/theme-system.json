@@ -1,0 +1,18 @@
+{
+  "name": "theme-system",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": [
+    {
+      "path": "packages/systems/theme/theme-system.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/theme/theme-system.tsx"
+    },
+    {
+      "path": "packages/systems/theme/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/theme/types.ts"
+    }
+  ]
+}

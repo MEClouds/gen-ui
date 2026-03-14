@@ -23,6 +23,7 @@ import { Stagger, Transition, MotionProvider } from '../../../packages/systems/m
 import { AppLayout, useLayout } from '../../../packages/systems/app-layout/app-layout'
 import { Layout, Table as TableIcon, List as ListIcon, FormInput, Activity, MousePointer2, Box, Palette, Code2 } from 'lucide-react'
 import { CodeBlock } from '@/components/ui/code-block'
+import { ThemeSwitcher } from '../../../packages/systems/theme/theme-system'
 
 const DEMO_CODE = {
   table: `import { GenericTable } from 'genui'
@@ -854,10 +855,88 @@ function MotionDemo() {
 
 
 
+type NavItem = {
+  id: string
+  label: string
+  icon: React.ReactNode
+}
+
+function SidebarHeader() {
+  const { sidebarState } = useLayout()
+  const isCollapsed = sidebarState === 'collapsed'
+
+  return (
+    <div
+      className={cn(
+        'text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2',
+        isCollapsed ? 'text-center px-0' : 'px-2'
+      )}
+    >
+      {!isCollapsed && 'Core Infrastructure'}
+    </div>
+  )
+}
+
+function SidebarNav({
+  items,
+  activeTab,
+  setActiveTab,
+}: {
+  items: NavItem[]
+  activeTab: string
+  setActiveTab: (id: string) => void
+}) {
+  const { sidebarState } = useLayout()
+  const isCollapsed = sidebarState === 'collapsed'
+
+  return (
+    <div className="space-y-1">
+      {items.map((item) => (
+        <Button
+          key={item.id}
+          variant={activeTab === item.id ? 'secondary' : 'ghost'}
+          className={cn(
+            'w-full',
+            isCollapsed ? 'justify-center px-0' : 'justify-start gap-3',
+            activeTab === item.id
+              ? 'bg-primary/10 text-primary hover:bg-primary/20'
+              : 'text-muted-foreground'
+          )}
+          onClick={() => setActiveTab(item.id)}
+        >
+          {item.icon}
+          {!isCollapsed && item.label}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
+function SidebarFooter() {
+  const { sidebarState } = useLayout()
+  const isCollapsed = sidebarState === 'collapsed'
+
+  return (
+    <div className="p-2">
+      <Button
+        variant="ghost"
+        className={cn(
+          'w-full text-muted-foreground',
+          isCollapsed ? 'justify-center px-0' : 'justify-start'
+        )}
+        size="sm"
+      >
+        <Settings className={cn('size-4', !isCollapsed && 'mr-2')} />
+        {!isCollapsed && 'Settings'}
+      </Button>
+    </div>
+  )
+}
+
 export default function DemoPage() {
   const [activeTab, setActiveTab] = React.useState('table')
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { id: 'table', label: 'Data Table', icon: <TableIcon className="size-4" /> },
     { id: 'list', label: 'Smart List', icon: <ListIcon className="size-4" /> },
     { id: 'form', label: 'Schema Form', icon: <FormInput className="size-4" /> },
@@ -870,7 +949,7 @@ export default function DemoPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-foreground">
+    <div className="min-h-screen bg-transparent text-foreground">
         <AppLayout
             headerVariant="sticky"
             sidebarWidth="260px"
@@ -884,37 +963,16 @@ export default function DemoPage() {
                 </div>
                 <div className="flex items-center gap-4">
                     <Badge variant="outline" className="hidden sm:flex border-primary/20 text-primary">v0.1.0-alpha</Badge>
+                    <ThemeSwitcher />
                     <div className="size-8 rounded-full bg-muted border border-border" />
                 </div>
             </AppLayout.Header>
 
             <AppLayout.Sidebar 
-                header={<div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-2">Core Infrastructure</div>}
-                footer={
-                    <div className="p-2">
-                        <Button variant="ghost" className="w-full justify-start text-muted-foreground" size="sm">
-                            <Settings className="size-4 mr-2" />
-                            Settings
-                        </Button>
-                    </div>
-                }
+                header={<SidebarHeader />}
+                footer={<SidebarFooter />}
             >
-                <div className="space-y-1">
-                    {navItems.map((item) => (
-                        <Button
-                            key={item.id}
-                            variant={activeTab === item.id ? 'secondary' : 'ghost'}
-                            className={cn(
-                                "w-full justify-start gap-3",
-                                activeTab === item.id ? "bg-primary/10 text-primary hover:bg-primary/20" : "text-muted-foreground"
-                            )}
-                            onClick={() => setActiveTab(item.id)}
-                        >
-                            {item.icon}
-                            {item.label}
-                        </Button>
-                    ))}
-                </div>
+                <SidebarNav items={navItems} activeTab={activeTab} setActiveTab={setActiveTab} />
             </AppLayout.Sidebar>
 
             <AppLayout.Main maxWidth="xl" centered padding="xl">

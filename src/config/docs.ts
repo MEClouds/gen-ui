@@ -55,6 +55,10 @@ export const docsConfig: { sidebarNav: SidebarSection[] } = {
           href: "/docs/systems/action",
         },
         {
+          title: "Theme System",
+          href: "/docs/systems/theme-system",
+        },
+        {
           title: "Motion System",
           href: "/docs/systems/motion",
         },

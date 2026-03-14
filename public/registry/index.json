@@ -343,5 +343,13 @@
       "utils"
     ],
     "type": "registry:ui"
+  },
+  {
+    "name": "theme-system",
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ],
+    "type": "registry:ui"
   }
 ]
