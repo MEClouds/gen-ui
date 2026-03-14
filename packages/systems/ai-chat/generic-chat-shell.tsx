@@ -62,9 +62,9 @@ export function GenericChatShell<T extends ChatMessage>({
   const lastMessage = messages[messages.length - 1]
 
   return (
-    <section className={cn('flex h-full min-h-[520px] flex-col rounded-xl border', className)}>
-      {header && <div className="border-b p-3">{header}</div>}
-      <div ref={bodyRef} className="flex-1 space-y-3 overflow-auto p-4">
+    <section className={cn('flex h-full min-h-[520px] flex-col rounded-xl border bg-background text-foreground', className)}>
+      {header && <div className="border-b bg-card p-3 text-card-foreground">{header}</div>}
+      <div ref={bodyRef} className="flex-1 space-y-3 overflow-auto bg-background p-4 text-foreground">
         {messages.length === 0 && (
           <div className="text-sm text-muted-foreground">{emptyState ?? 'No messages yet.'}</div>
         )}
@@ -79,13 +79,13 @@ export function GenericChatShell<T extends ChatMessage>({
         {isStreaming && showStreamState && <GenericStreamState status={streamStatus} />}
 
         {lastMessage?.status === 'error' && (
-          <button type="button" className="rounded border px-3 py-1.5 text-xs" onClick={onRetry} disabled={!onRetry}>
+          <button type="button" className="rounded border px-3 py-1.5 text-xs text-foreground" onClick={onRetry} disabled={!onRetry}>
             Retry last response
           </button>
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="border-t p-3">
+      <form onSubmit={handleSubmit} className="border-t bg-card p-3 text-card-foreground">
         <div className="flex gap-2">
           <textarea
             value={value}
@@ -93,12 +93,12 @@ export function GenericChatShell<T extends ChatMessage>({
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             disabled={disabled}
-            className="min-h-[44px] flex-1 resize-none rounded-md border bg-background px-3 py-2 text-sm"
+            className="min-h-[44px] flex-1 resize-none rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
           />
           <button
             type="submit"
             disabled={!submitAllowed}
-            className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-md border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             Send
           </button>
@@ -109,7 +109,7 @@ export function GenericChatShell<T extends ChatMessage>({
           </p>
         )}
       </form>
-      {footer && <div className="border-t p-3">{footer}</div>}
+      {footer && <div className="border-t bg-card p-3 text-card-foreground">{footer}</div>}
     </section>
   )
 }

@@ -98,7 +98,7 @@ export function GenericCatalog<T extends StorefrontProduct>({
 
   if (layout === 'list') {
     return (
-      <div className={cn('space-y-3', className)}>
+      <div className={cn('space-y-3 text-foreground', className)}>
         {paged.map((product) => {
           if (typeof renderProduct === 'function') {
             return <div key={product.id}>{renderProduct({ product })}</div>
@@ -108,7 +108,7 @@ export function GenericCatalog<T extends StorefrontProduct>({
             <button
               key={product.id}
               type="button"
-              className="w-full rounded-lg border p-4 text-left transition-colors hover:bg-accent"
+              className="w-full rounded-lg border bg-card p-4 text-left text-card-foreground transition-colors hover:bg-accent"
               onClick={() => onProductClick?.(product)}
             >
               <div className="flex items-start justify-between gap-4">
@@ -126,7 +126,7 @@ export function GenericCatalog<T extends StorefrontProduct>({
   }
 
   return (
-    <div className={cn('grid gap-4', gridCols[columns], className)}>
+    <div className={cn('grid gap-4 text-foreground', gridCols[columns], className)}>
       {paged.map((product) => {
         if (typeof renderProduct === 'function') {
           return <div key={product.id}>{renderProduct({ product })}</div>
@@ -136,7 +136,7 @@ export function GenericCatalog<T extends StorefrontProduct>({
           <button
             key={product.id}
             type="button"
-            className="overflow-hidden rounded-xl border text-left transition-colors hover:bg-accent"
+            className="overflow-hidden rounded-xl border bg-card text-left text-card-foreground transition-colors hover:bg-accent"
             onClick={() => onProductClick?.(product)}
           >
             <div className="aspect-[4/3] bg-muted" />

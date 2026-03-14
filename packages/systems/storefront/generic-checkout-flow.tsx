@@ -42,7 +42,7 @@ export function GenericCheckoutFlow({
   const goBack = () => setStepIndex((i) => Math.max(i - 1, 0))
 
   return (
-    <section className={cn('space-y-4 rounded-xl border p-4', className)}>
+    <section className={cn('space-y-4 rounded-xl border bg-card p-4 text-card-foreground', className)}>
       <header>
         <div className="mb-2 flex items-center justify-between text-sm">
           <span>{currentStep.title}</span>
@@ -56,13 +56,13 @@ export function GenericCheckoutFlow({
       {currentStep.id === 'contact' && (
         <div className="grid gap-3 md:grid-cols-2">
           <input
-            className="h-10 rounded border bg-background px-3 text-sm"
+            className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground"
             placeholder="Email"
             value={value.contact?.email ?? ''}
             onChange={(e) => update({ contact: { ...value.contact, email: e.target.value } })}
           />
           <input
-            className="h-10 rounded border bg-background px-3 text-sm"
+            className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground"
             placeholder="Phone"
             value={value.contact?.phone ?? ''}
             onChange={(e) => update({ contact: { ...value.contact, phone: e.target.value } })}
@@ -72,17 +72,17 @@ export function GenericCheckoutFlow({
 
       {currentStep.id === 'shipping' && (
         <div className="grid gap-3 md:grid-cols-2">
-          <input className="h-10 rounded border bg-background px-3 text-sm" placeholder="Full name" value={value.shipping?.fullName ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, fullName: e.target.value } })} />
-          <input className="h-10 rounded border bg-background px-3 text-sm" placeholder="Address line 1" value={value.shipping?.addressLine1 ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, addressLine1: e.target.value } })} />
-          <input className="h-10 rounded border bg-background px-3 text-sm" placeholder="City" value={value.shipping?.city ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, city: e.target.value } })} />
-          <input className="h-10 rounded border bg-background px-3 text-sm" placeholder="Postal code" value={value.shipping?.postalCode ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, postalCode: e.target.value } })} />
+          <input className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground" placeholder="Full name" value={value.shipping?.fullName ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, fullName: e.target.value } })} />
+          <input className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground" placeholder="Address line 1" value={value.shipping?.addressLine1 ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, addressLine1: e.target.value } })} />
+          <input className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground" placeholder="City" value={value.shipping?.city ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, city: e.target.value } })} />
+          <input className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground" placeholder="Postal code" value={value.shipping?.postalCode ?? ''} onChange={(e) => update({ shipping: { ...value.shipping, postalCode: e.target.value } })} />
         </div>
       )}
 
       {currentStep.id === 'payment' && (
         <div className="space-y-3">
           <select
-            className="h-10 rounded border bg-background px-3 text-sm"
+            className="h-10 rounded border bg-background px-3 text-sm text-foreground"
             value={value.payment?.method ?? 'card'}
             onChange={(e) =>
               update({
@@ -98,7 +98,7 @@ export function GenericCheckoutFlow({
             <option value="cash-on-delivery">Cash on delivery</option>
           </select>
           {value.payment?.method === 'card' && (
-            <input className="h-10 rounded border bg-background px-3 text-sm" placeholder="Card last 4" value={value.payment?.cardLast4 ?? ''} onChange={(e) => update({ payment: { ...value.payment, cardLast4: e.target.value } })} />
+            <input className="h-10 rounded border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground" placeholder="Card last 4" value={value.payment?.cardLast4 ?? ''} onChange={(e) => update({ payment: { ...value.payment, cardLast4: e.target.value } })} />
           )}
         </div>
       )}
@@ -108,8 +108,8 @@ export function GenericCheckoutFlow({
       )}
 
       <footer className="flex items-center justify-between">
-        <button type="button" className="rounded border px-3 py-1.5 text-sm" onClick={goBack} disabled={stepIndex === 0}>Back</button>
-        <button type="button" className="rounded border px-3 py-1.5 text-sm" onClick={goNext}>
+        <button type="button" className="rounded border bg-background px-3 py-1.5 text-sm text-foreground" onClick={goBack} disabled={stepIndex === 0}>Back</button>
+        <button type="button" className="rounded border bg-primary px-3 py-1.5 text-sm text-primary-foreground" onClick={goNext}>
           {stepIndex === steps.length - 1 ? 'Place Order' : 'Continue'}
         </button>
       </footer>

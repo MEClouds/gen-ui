@@ -44,7 +44,7 @@ export function GenericPdp<T extends StorefrontPdpProduct>({
   }
 
   return (
-    <section className={cn('grid gap-6 md:grid-cols-2', className)}>
+    <section className={cn('grid gap-6 text-foreground md:grid-cols-2', className)}>
       <div className="space-y-3">
         <div className="aspect-[4/3] rounded-xl bg-muted" />
         {product.gallery && product.gallery.length > 0 && (
@@ -72,7 +72,7 @@ export function GenericPdp<T extends StorefrontPdpProduct>({
                   key={variant.id}
                   type="button"
                   className={cn(
-                    'rounded border px-3 py-1.5 text-sm',
+                    'rounded border bg-background px-3 py-1.5 text-sm text-foreground',
                     selectedVariantId === variant.id && 'border-primary bg-primary/10'
                   )}
                   onClick={() => setSelectedVariantId(variant.id)}
@@ -85,9 +85,9 @@ export function GenericPdp<T extends StorefrontPdpProduct>({
         )}
 
         <div className="flex items-center gap-2">
-          <button type="button" className="rounded border px-2 py-1" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>-</button>
+          <button type="button" className="rounded border bg-background px-2 py-1 text-foreground" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>-</button>
           <span className="min-w-8 text-center text-sm">{quantity}</span>
-          <button type="button" className="rounded border px-2 py-1" onClick={() => setQuantity((q) => q + 1)}>+</button>
+          <button type="button" className="rounded border bg-background px-2 py-1 text-foreground" onClick={() => setQuantity((q) => q + 1)}>+</button>
         </div>
 
         {typeof renderBuyActions === 'function' ? (
@@ -101,7 +101,7 @@ export function GenericPdp<T extends StorefrontPdpProduct>({
         ) : (
           <button
             type="button"
-            className="rounded-md border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-md border bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
             onClick={addToCart}
             disabled={!inStock}
           >

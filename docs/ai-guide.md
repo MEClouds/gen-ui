@@ -1,18 +1,29 @@
-# GenUI AI Guide (Extended)
+# GenUI AI Guide (Core Systems)
 
-Purpose: This guide gives an AI enough context to generate high‑quality templates using GenUI systems. It includes best practices, advanced patterns, and safe defaults.
+Purpose: This guide gives an AI enough context to generate high‑quality templates using the core GenUI systems (excluding Storefront and AI Chat). It includes best practices, advanced patterns, and safe defaults.
 
-## Quick Start
-- GenUI systems are installed from the registry (not npm packages).
-- After adding a system, import it from `@/components/systems/...`.
-- Prefer system defaults unless the user asks for a custom UX.
+## Installation For AI IDEs
+Use these steps inside an AI IDE or agent so it can fetch the system code and then build with it.
+
+1. Initialize shadcn/ui (if not already initialized):
+```
+npx shadcn@latest init
+```
+2. Add the system you need from the registry:
+```
+npx shadcn@latest add https://gen-ui-eta-two.vercel.app/r/<system>
+```
+3. Import the generated system from:
+```
+@/components/systems/<system>/<system>
+```
 
 Registry base URL:
 ```
 https://gen-ui-eta-two.vercel.app/r/<system>
 ```
 
-System slugs:
+Core system slugs:
 - `generic-form`
 - `generic-table`
 - `generic-renderer`
@@ -22,16 +33,6 @@ System slugs:
 - `app-layout`
 - `state-boundary`
 - `motion`
-- `storefront-system`
-- `ai-chat-system`
-- `generic-catalog`
-- `generic-pdp`
-- `generic-cart`
-- `generic-checkout-flow`
-- `generic-chat-shell`
-- `generic-message-renderer`
-- `generic-tool-call`
-- `generic-stream-state`
 
 ## Global Rules For AI Output
 - Always include correct imports.
@@ -536,92 +537,6 @@ export function AnimatedPanel({ open, children }) {
 }
 ```
 
-## System: Storefront
-Import:
-```
-import { StorefrontSystem, StorefrontExperience } from "@/components/systems/storefront/storefront-system"
-```
-
-Best practices:
-- Normalize product data shape before rendering.
-- Use system filters for query/stock/price before adding custom search logic.
-- Use `StorefrontSystem` for catalog-only pages.
-- Use `StorefrontExperience` for full production flow (catalog, PDP, cart, checkout).
-
-Minimal template:
-```tsx
-import { StorefrontSystem } from "@/components/systems/storefront/storefront-system"
-
-<StorefrontSystem
-  products={products}
-  layout="grid"
-  columns={3}
-  filters={{ query: search, inStockOnly: true }}
-/>
-```
-
-Advanced storefront building blocks:
-- `GenericCatalog`: catalog filters/sort/pagination, supports grid/list and pluggable card renderers.
-- `GenericPdp`: PDP with variant and quantity state, exposes `onAddToCart`.
-- `GenericCart`: cart list + totals with `buildCartSummary`.
-- `GenericCheckoutFlow`: multi-step checkout shell with validation hooks.
-
-Production composition pattern:
-```tsx
-import { GenericCatalog } from "@/components/systems/storefront/generic-catalog"
-import { GenericPdp } from "@/components/systems/storefront/generic-pdp"
-import { GenericCart } from "@/components/systems/storefront/generic-cart"
-import { GenericCheckoutFlow } from "@/components/systems/storefront/generic-checkout-flow"
-```
-
-Flow recommendation:
-- Catalog drives discovery and adds line items to cart state.
-- PDP is route-level detail page and owns variant selection UI.
-- Cart computes totals and routes to checkout.
-- Checkout flow validates per-step and posts final payload to backend.
-
-## System: AI Chat
-Import:
-```
-import { AiChatSystem } from "@/components/systems/ai-chat/ai-chat-system"
-```
-
-Best practices:
-- Keep transport/state management outside and pass controlled props.
-- Use `isStreaming` and per-message status for responsive chat UX.
-- Enable `sendOnEnter` for desktop-heavy workflows; keep Shift+Enter for multiline.
-- Use `maxInputLength` to avoid oversized prompt payloads.
-
-Minimal template:
-```tsx
-import { AiChatSystem } from "@/components/systems/ai-chat/ai-chat-system"
-
-<AiChatSystem
-  messages={messages}
-  value={prompt}
-  isStreaming={isStreaming}
-  onChange={setPrompt}
-  onSend={handleSend}
-/>
-```
-
-Advanced AI chat building blocks:
-- `GenericChatShell`: full shell with list, input, streaming, and send callback.
-- `GenericMessageRenderer`: role/status-aware message row.
-- `GenericToolCall`: render tool execution blocks.
-- `GenericStreamState`: render transport/streaming state.
-
-Production composition pattern:
-```tsx
-import { GenericChatShell } from "@/components/systems/ai-chat/generic-chat-shell"
-import type { ChatMessage } from "@/components/systems/ai-chat/types"
-```
-
-Flow recommendation:
-- Keep transport and retry logic outside UI systems.
-- Persist messages server-side and hydrate shell with controlled `messages`.
-- Store `toolCalls` per assistant message so tool output is reproducible.
-
 ## Example Full Templates
 These are complete templates showing multiple systems together.
 
@@ -751,5 +666,3 @@ export function UserListWithActions({ users }) {
 - Actions: **Action System**
 - Async states: **State Boundary**
 - Motion: **Motion System**
-- Ecommerce storefronts: **Storefront System**
-- AI assistants/chat UIs: **AI Chat System**

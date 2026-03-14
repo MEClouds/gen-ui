@@ -173,15 +173,15 @@ export function StorefrontExperience<T extends StorefrontPdpProduct, C extends C
   )
 
   return (
-    <section className={cn('space-y-4', className)}>
+    <section className={cn('space-y-4 text-foreground', className)}>
       <header className="flex items-center gap-2">
-        <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setCurrentStage('catalog')}>
+        <button type="button" className="rounded border bg-background px-2 py-1 text-xs text-foreground" onClick={() => setCurrentStage('catalog')}>
           Catalog
         </button>
-        <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setCurrentStage('cart')}>
+        <button type="button" className="rounded border bg-background px-2 py-1 text-xs text-foreground" onClick={() => setCurrentStage('cart')}>
           Cart ({currentCartItems.length})
         </button>
-        <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setCurrentStage('checkout')} disabled={currentCartItems.length === 0}>
+        <button type="button" className="rounded border bg-background px-2 py-1 text-xs text-foreground" onClick={() => setCurrentStage('checkout')} disabled={currentCartItems.length === 0}>
           Checkout
         </button>
       </header>

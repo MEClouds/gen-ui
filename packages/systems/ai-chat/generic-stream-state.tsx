@@ -24,7 +24,7 @@ export function GenericStreamState({
   className,
 }: GenericStreamStateProps) {
   return (
-    <div className={cn('flex items-center gap-3 rounded border px-3 py-2 text-xs', className)}>
+    <div className={cn('flex items-center gap-3 rounded border bg-card px-3 py-2 text-xs text-card-foreground', className)}>
       <span className="font-medium">{streamStateLabel(status)}</span>
       {typeof tokenCount === 'number' && <span>{tokenCount} tokens</span>}
       {typeof elapsedMs === 'number' && <span>{elapsedMs} ms</span>}

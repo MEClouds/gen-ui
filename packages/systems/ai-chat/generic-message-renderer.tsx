@@ -30,7 +30,7 @@ export function GenericMessageRenderer<T extends ChatMessage>({
   const timestamp = formatTimestamp(message.createdAt)
 
   return (
-    <article className={cn('max-w-[85%] rounded-lg px-3 py-2 text-sm', roleStyle(message.role), className)}>
+    <article className={cn('max-w-[85%] rounded-lg border px-3 py-2 text-sm', roleStyle(message.role), className)}>
       <p className="whitespace-pre-wrap">{message.content}</p>
       {showMeta && (
         <footer className="mt-1 flex items-center gap-2 text-xs opacity-70">
