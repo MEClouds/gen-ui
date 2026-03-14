@@ -20,10 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={cn(
-        inter.variable, 
+        inter.variable,
         spaceGrotesk.variable,
         jetbrainsMono.variable,
-        "min-h-screen bg-[#0a0a0b] font-sans antialiased"
+        "min-h-screen bg-[#0a0a0b] font-sans antialiased text-white"
       )}>
         {children}
       </body>

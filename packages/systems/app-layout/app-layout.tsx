@@ -144,7 +144,7 @@ export function AppLayout({
         <LayoutContext.Provider value={contextValue}>
             <div
                 className={cn(
-                    'min-h-screen flex flex-col bg-background',
+                    'h-screen flex flex-col bg-background overflow-hidden',
                     className
                 )}
                 style={{
@@ -156,7 +156,7 @@ export function AppLayout({
                 {header}
 
                 {/* Body */}
-                <div className="flex flex-1">
+                <div className="flex flex-1 min-h-0">
                     {/* Sidebar - Desktop */}
                     {!isMobile && sidebar && sidebarState !== 'hidden' && (
                         <aside
@@ -186,7 +186,7 @@ export function AppLayout({
                     )}
 
                     {/* Main Content */}
-                    <div className="flex-1 flex flex-col min-w-0">
+                    <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
                         {main}
                         {footer}
                     </div>
@@ -334,7 +334,7 @@ function AppLayoutMain({
     return (
         <main
             className={cn(
-                'flex-1',
+                'flex-1 h-full overflow-y-auto',
                 paddingClasses[resolvedPadding],
                 className
             )}

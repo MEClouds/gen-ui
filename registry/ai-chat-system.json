@@ -1,0 +1,18 @@
+{
+  "name": "ai-chat-system",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["core", "utils"],
+  "files": [
+    {
+      "path": "packages/systems/ai-chat/ai-chat-system.tsx",
+      "type": "registry:ui",
+      "target": "components/systems/ai-chat/ai-chat-system.tsx"
+    },
+    {
+      "path": "packages/systems/ai-chat/types.ts",
+      "type": "registry:ui",
+      "target": "components/systems/ai-chat/types.ts"
+    }
+  ]
+}

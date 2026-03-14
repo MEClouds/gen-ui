@@ -36,7 +36,7 @@ import {
     ChevronUp,
 } from 'lucide-react'
 import type { GenericTableProps, ColumnDef, CellContext } from './types'
-import type { Identifiable, SortDirection } from '../core/types'
+import type { FilterCondition, Identifiable, SortDirection } from '../core/types'
 
 // ============================================================================
 // Utility Functions
@@ -85,6 +85,70 @@ function defaultSort<T>(a: T, b: T, column: ColumnDef<T>, direction: SortDirecti
     }
 
     return direction === 'desc' ? -comparison : comparison
+}
+
+function toComparable(value: unknown): unknown {
+    if (value instanceof Date) return value.getTime()
+    if (typeof value === 'string') {
+        const ts = Date.parse(value)
+        if (!Number.isNaN(ts) && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+            return ts
+        }
+        return value.toLowerCase()
+    }
+    return value
+}
+
+function applyFilterCondition<T extends Identifiable>(row: T, filter: FilterCondition): boolean {
+    const fieldValue = getNestedValue(row as Record<string, unknown>, filter.field)
+    const comparableField = toComparable(fieldValue)
+    const comparableFilter = toComparable(filter.value)
+
+    switch (filter.operator) {
+        case 'equals':
+            return comparableField === comparableFilter
+        case 'notEquals':
+            return comparableField !== comparableFilter
+        case 'contains':
+            return String(fieldValue ?? '').toLowerCase().includes(String(filter.value ?? '').toLowerCase())
+        case 'notContains':
+            return !String(fieldValue ?? '').toLowerCase().includes(String(filter.value ?? '').toLowerCase())
+        case 'startsWith':
+            return String(fieldValue ?? '').toLowerCase().startsWith(String(filter.value ?? '').toLowerCase())
+        case 'endsWith':
+            return String(fieldValue ?? '').toLowerCase().endsWith(String(filter.value ?? '').toLowerCase())
+        case 'gt':
+            return Number(comparableField) > Number(comparableFilter)
+        case 'gte':
+            return Number(comparableField) >= Number(comparableFilter)
+        case 'lt':
+            return Number(comparableField) < Number(comparableFilter)
+        case 'lte':
+            return Number(comparableField) <= Number(comparableFilter)
+        case 'between': {
+            const values = Array.isArray(filter.value) ? filter.value : []
+            if (values.length !== 2) return true
+            const [min, max] = values
+            const comparableMin = Number(toComparable(min))
+            const comparableMax = Number(toComparable(max))
+            const valueNum = Number(comparableField)
+            return valueNum >= comparableMin && valueNum <= comparableMax
+        }
+        case 'in': {
+            const values = Array.isArray(filter.value) ? filter.value : []
+            return values.some((value) => comparableField === toComparable(value))
+        }
+        case 'notIn': {
+            const values = Array.isArray(filter.value) ? filter.value : []
+            return !values.some((value) => comparableField === toComparable(value))
+        }
+        case 'isEmpty':
+            return fieldValue === null || fieldValue === undefined || String(fieldValue) === ''
+        case 'isNotEmpty':
+            return !(fieldValue === null || fieldValue === undefined || String(fieldValue) === '')
+        default:
+            return true
+    }
 }
 
 // ============================================================================
@@ -353,6 +417,8 @@ export function GenericTable<T extends Identifiable>({
     sortable = false,
     sort: controlledSort,
     onSortChange,
+    filterable = false,
+    filters: controlledFilters,
     paginated = false,
     pagination: controlledPagination,
     onPaginationChange,
@@ -390,6 +456,7 @@ export function GenericTable<T extends Identifiable>({
 
     // Use controlled or internal state
     const sort = controlledSort !== undefined ? controlledSort : internalSort
+    const filters = controlledFilters ?? []
     const selected = controlledSelected ?? internalSelected
     const expanded = controlledExpanded ?? internalExpanded
     const pagination = controlledPagination ?? internalPagination
@@ -482,7 +549,7 @@ export function GenericTable<T extends Identifiable>({
             ...pagination,
             pageSize,
             page: 1,
-            totalPages: Math.ceil(pagination.total / pageSize),
+            totalPages: Math.ceil(data.length / pageSize),
         }
         if (onPaginationChange) {
             onPaginationChange(newPagination)
@@ -493,6 +560,13 @@ export function GenericTable<T extends Identifiable>({
 
     // Process data
     let processedData = [...data]
+
+    // Filter
+    if (filterable && filters.length > 0) {
+        processedData = processedData.filter((row) => filters.every((filter) => applyFilterCondition(row, filter)))
+    }
+
+    const filteredTotal = processedData.length
 
     // Sort
     if (sort) {
@@ -650,11 +724,11 @@ export function GenericTable<T extends Identifiable>({
             </div>
 
             {/* Pagination */}
-            {paginated && !isLoading && processedData.length > 0 && (
+            {paginated && !isLoading && filteredTotal > 0 && (
                 <Pagination
                     page={pagination.page}
                     pageSize={pagination.pageSize}
-                    total={data.length}
+                    total={filteredTotal}
                     pageSizeOptions={pageSizeOptions}
                     onPageChange={handlePageChange}
                     onPageSizeChange={handlePageSizeChange}

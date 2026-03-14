@@ -39,23 +39,11 @@ import {
 import { useStableId } from '../core/hooks'
 import type { GenericTableProps, ColumnDef, CellContext } from './types'
 import type { Identifiable, SortDirection } from '../core/types'
+import { applyFilterCondition, getNestedValue } from './filter-utils'
 
 // ============================================================================
 // Utility Functions
 // ============================================================================
-
-function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
-    const keys = path.split('.')
-    let value: unknown = obj
-    for (const key of keys) {
-        if (value && typeof value === 'object') {
-            value = (value as Record<string, unknown>)[key]
-        } else {
-            return undefined
-        }
-    }
-    return value
-}
 
 function getCellValue<T>(row: T, column: ColumnDef<T>): unknown {
     if (column.accessorFn) {
@@ -89,8 +77,6 @@ function defaultSort<T>(a: T, b: T, column: ColumnDef<T>, direction: SortDirecti
     return direction === 'desc' ? -comparison : comparison
 }
 
-// ============================================================================
-// Table Header Cell
 // ============================================================================
 
 interface TableHeaderCellProps<T> {
@@ -344,6 +330,8 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
         sortable = false,
         sort: controlledSort,
         onSortChange,
+        filterable = false,
+        filters: controlledFilters,
         paginated = false,
         pagination: controlledPagination,
         onPaginationChange,
@@ -384,6 +372,7 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
 
     // Use controlled or internal state
     const sort = controlledSort !== undefined ? controlledSort : internalSort
+    const filters = controlledFilters ?? []
     const selected = controlledSelected ?? internalSelected
     const expanded = controlledExpanded ?? internalExpanded
     const pagination = controlledPagination ?? internalPagination
@@ -473,7 +462,7 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
             ...pagination,
             pageSize,
             page: 1,
-            totalPages: Math.ceil(pagination.total / pageSize),
+            totalPages: Math.ceil(data.length / pageSize),
         }
         if (onPaginationChange) {
             onPaginationChange(newPagination)
@@ -483,8 +472,13 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
     }, [pagination, onPaginationChange])
 
     // Process data
-    const processedData = React.useMemo(() => {
+    const { processedData, filteredTotal } = React.useMemo(() => {
         let result = [...data]
+
+        // Filter
+        if (filterable && filters.length > 0) {
+            result = result.filter((row) => filters.every((filter) => applyFilterCondition(row, filter)))
+        }
 
         // Sort
         if (sort) {
@@ -499,6 +493,8 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
             }
         }
 
+        const total = result.length
+
         // Paginate
         if (paginated) {
             const start = (pagination.page - 1) * pagination.pageSize
@@ -506,8 +502,21 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
             result = result.slice(start, end)
         }
 
-        return result
-    }, [data, sort, columns, paginated, pagination.page, pagination.pageSize])
+        return { processedData: result, filteredTotal: total }
+    }, [data, sort, columns, paginated, pagination.page, pagination.pageSize, filterable, filters])
+
+    React.useEffect(() => {
+        if (!paginated) return
+        const totalPages = Math.max(1, Math.ceil(filteredTotal / pagination.pageSize))
+        if (pagination.page > totalPages) {
+            const newPagination = { ...pagination, page: totalPages, total: filteredTotal, totalPages }
+            if (onPaginationChange) {
+                onPaginationChange(newPagination)
+            } else {
+                setInternalPagination(newPagination)
+            }
+        }
+    }, [paginated, filteredTotal, pagination, onPaginationChange])
 
     // Calculate column count
     const columnCount = React.useMemo(() => 
@@ -648,11 +657,11 @@ export const GenericTable = React.forwardRef(function GenericTable<T extends Ide
             </div>
 
             {/* Pagination */}
-            {paginated && !isLoading && processedData.length > 0 && (
+            {paginated && !isLoading && filteredTotal > 0 && (
                 <Pagination
                     page={pagination.page}
                     pageSize={pagination.pageSize}
-                    total={data.length}
+                    total={filteredTotal}
                     pageSizeOptions={pageSizeOptions}
                     onPageChange={handlePageChange}
                     onPageSizeChange={handlePageSizeChange}

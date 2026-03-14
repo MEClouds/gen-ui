@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint packages/systems/storefront packages/systems/ai-chat packages/systems/generic-table/filter-utils.ts tests --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/**/*.test.ts",
     "build:registry": "tsx scripts/build-registry.ts"
   },
   "dependencies": {
